@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yi-Chen (Ethan) Wang // GLOBAL TELEMETRY</title>
+    <title>Chelsea // GLOBAL TELEMETRY</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&family=VT323&family=Press+Start+2P&family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         /* --- 1. CORE VARIABLES & RESET --- */
         :root {
-            /* F1 / Hacker Mode Colors */
             --primary: #00ff41;       /* Terminal Green */
             --accent: #ff4500;        /* Mars Red / Orange */
             --danger: #ff003c;        /* Red Alert */
             --bg-color: #050505;      /* Deep Dark */
             --card-bg: rgba(10, 15, 10, 0.85);
-            --modal-bg: rgba(5, 10, 5, 0.95);
+            --modal-bg: rgba(5, 10, 5, 0.98); 
             --grid-line: rgba(0, 255, 65, 0.1);
             --font-mono: 'Share Tech Mono', monospace;
+            --font-pixel: 'VT323', monospace;
+            --font-arcade: 'Press Start 2P', cursive;
             --font-header: 'Orbitron', sans-serif;
             --font-body: 'Noto Sans TC', sans-serif;
             
-            /* Dog Mode Variables */
-            --dog-primary: #ffcc00;   /* Tennis Ball Yellow */
-            --dog-accent: #ff6b6b;    /* Warm Red */
-            --dog-bg: #2d2a26;        /* Warm Dark Grey */
+            --dog-primary: #ffcc00;   
+            --dog-accent: #ff6b6b;    
+            --dog-bg: #2d2a26;        
         }
 
         body.dog-mode {
@@ -35,22 +35,12 @@
             --bg-color: var(--dog-bg);
             --grid-line: rgba(255, 204, 0, 0.1);
             --card-bg: rgba(45, 42, 38, 0.9);
-            --modal-bg: rgba(50, 45, 40, 0.95);
+            --modal-bg: rgba(50, 45, 40, 0.98);
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ffcc00'><path d='M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M17.5,2A3.5,3.5 0 0,1 21,5.5A3.5,3.5 0 0,1 17.5,9A3.5,3.5 0 0,1 14,5.5A3.5,3.5 0 0,1 17.5,2M6.5,2A3.5,3.5 0 0,1 10,5.5A3.5,3.5 0 0,1 6.5,9A3.5,3.5 0 0,1 3,5.5A3.5,3.5 0 0,1 6.5,2M12,13C12.5,13 15.8,13 17.5,15.5C19.2,18 19.5,20.5 17.5,21.5C15.5,22.5 12,22 12,22C12,22 8.5,22.5 6.5,21.5C4.5,20.5 4.8,18 6.5,15.5C8.2,13 11.5,13 12,13Z'/></svg>") 16 16, auto;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            cursor: none; /* Hide default cursor for custom one */
-        }
-
-        /* Custom Scrollbar Logic */
-        ::-webkit-scrollbar {
-            width: 0px;
-            background: transparent;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
 
         body {
             background-color: var(--bg-color);
@@ -61,253 +51,154 @@
             will-change: transform, filter, text-shadow;
         }
 
-        /* --- CUSTOM CURSOR --- */
-        #cursor-ring {
-            position: fixed; top: 0; left: 0; width: 30px; height: 30px;
-            border: 1px solid var(--primary); border-radius: 50%;
-            pointer-events: none; z-index: 9999; mix-blend-mode: difference;
-            transition: transform 0.1s;
-        }
-        #cursor-dot {
-            position: fixed; top: 0; left: 0; width: 6px; height: 6px;
-            background: var(--accent); border-radius: 50%;
-            pointer-events: none; z-index: 9999;
-        }
-        
-        /* --- LOADING SCREEN --- */
-        #loader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; z-index: 9999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.5s ease-out;
-        }
-        .loader-text {
-            font-family: var(--font-header); font-size: 1.5rem; letter-spacing: 5px;
-            color: var(--primary); animation: blink 1s infinite;
-        }
-        .loader-bar {
-            width: 200px; height: 2px; background: #333; margin-top: 20px; position: relative; overflow: hidden;
-        }
-        .loader-progress {
-            position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--primary);
-            animation: load 1.5s forwards;
-        }
+        /* --- UI ELEMENTS --- */
+        #cursor-ring { position: fixed; top: 0; left: 0; width: 30px; height: 30px; border: 1px solid var(--primary); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transition: transform 0.1s; }
+        #cursor-dot { position: fixed; top: 0; left: 0; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; }
+
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease-out; }
+        .loader-text { font-family: var(--font-header); font-size: 1.5rem; letter-spacing: 5px; color: var(--primary); animation: blink 1s infinite; }
+        .loader-bar { width: 200px; height: 2px; background: #333; margin-top: 20px; position: relative; overflow: hidden; }
+        .loader-progress { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--primary); animation: load 1.5s forwards; }
         @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
 
-        /* --- NAVIGATION --- */
-        #nav-bar {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-            transform: translateY(-100%);
-            transition: transform 0.5s ease-out;
-        }
+        #nav-bar { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); transform: translateY(-100%); transition: transform 0.5s ease-out; }
         #nav-bar.visible { transform: translateY(0); }
-        
         .nav-logo { font-family: var(--font-header); font-weight: bold; font-size: 1.2rem; color: var(--primary); }
         .nav-links { display: flex; gap: 30px; }
-        .nav-link { 
-            color: #ccc; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; 
-            position: relative; transition: color 0.3s;
-        }
+        .nav-link { color: #ccc; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; position: relative; transition: color 0.3s; cursor: none; }
         .nav-link:hover { color: var(--accent); }
-        .nav-link::after {
-            content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 1px; 
-            background: var(--accent); transition: width 0.3s;
-        }
-        .nav-link:hover::after { width: 100%; }
 
-        /* --- F1 SCROLLBAR --- */
-        #f1-track {
-            position: fixed; top: 0; right: 5px; width: 10px; height: 100vh;
-            border-left: 1px dashed var(--grid-line); border-right: 1px dashed var(--grid-line);
-            z-index: 1000; pointer-events: none; opacity: 0; transition: opacity 1s;
-        }
-        #f1-car {
-            position: absolute; right: -6px; top: 0; font-size: 20px; color: var(--accent);
-            transform: rotate(180deg); transition: top 0.1s linear; text-shadow: 0 0 5px var(--accent);
-        }
+        #f1-track { position: fixed; top: 0; right: 5px; width: 10px; height: 100vh; border-left: 1px dashed var(--grid-line); border-right: 1px dashed var(--grid-line); z-index: 1000; pointer-events: none; opacity: 0; transition: opacity 1s; }
+        #f1-car { position: absolute; right: -6px; top: 0; font-size: 20px; color: var(--accent); transform: rotate(180deg); transition: top 0.1s linear; text-shadow: 0 0 5px var(--accent); }
 
-        /* --- BACKGROUND FX --- */
         #traffic-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 1; overflow: hidden; }
-        .bg-car {
-            position: absolute; width: 100px; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--accent));
-            border-radius: 2px; box-shadow: 0 0 10px var(--accent); opacity: 0;
-        }
-        .bg-car::after {
-            content: '🏎️'; position: absolute; right: 0; top: -10px; font-size: 20px;
-            transform: scaleX(-1); filter: drop-shadow(0 0 5px var(--accent));
-        }
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 2px, 3px 100%; pointer-events: none; z-index: 50;
-        }
-
-        /* --- LAYOUT --- */
+        .bg-car { position: absolute; width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent)); border-radius: 2px; box-shadow: 0 0 10px var(--accent); opacity: 0; }
+        .bg-car::after { content: '🏎️'; position: absolute; right: 0; top: -10px; font-size: 20px; transform: scaleX(-1); filter: drop-shadow(0 0 5px var(--accent)); }
+        
+        .scanlines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 2px, 3px 100%; pointer-events: none; z-index: 50; }
+        
         #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; opacity: 1; }
-        #ui-layer { 
-            position: relative; z-index: 10; width: 100%; min-height: 100vh; 
-            padding: 20px; padding-top: 80px; 
-            opacity: 0; 
-            pointer-events: none;
-        }
+        #ui-layer { position: relative; z-index: 10; width: 100%; min-height: 100vh; padding-top: 80px; opacity: 0; pointer-events: none; }
         #ui-layer.ui-loaded { opacity: 1; pointer-events: auto; transition: opacity 0.5s ease-out; }
         .interactive-area { pointer-events: auto; }
 
-        .hud-header { display: none; }
+        /* --- HERO SECTION GRID LAYOUT (Split View) --- */
+        .hero-section { min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 40px; }
         
-        .section-title {
-            font-family: var(--font-header); font-size: 2rem; border-bottom: 2px dashed var(--primary);
-            margin: 80px 0 40px 0; padding-bottom: 10px; display: inline-block;
+        .hero-grid { 
+            display: grid; 
+            /* Equal columns for balanced split */
+            grid-template-columns: 1fr 1fr; 
+            gap: 60px; /* Increased gap for better separation */
+            max-width: 1400px; /* Wider container */
+            width: 100%; 
+            align-items: center; 
         }
+        
+        /* Left Column */
+        .hero-content { display: flex; flex-direction: column; justify-content: center; text-align: left; }
 
-        .hero-section { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 900px; margin: 0 auto; }
-        h1 { font-family: var(--font-header); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 30px; text-shadow: 0 0 10px var(--grid-line); }
-
-        .bio-box {
-            background: var(--card-bg); border-left: 3px solid var(--accent); padding: 30px;
-            backdrop-filter: blur(4px); margin-bottom: 30px; max-width: 750px;
-            transition: transform 0.3s; position: relative; overflow: hidden;
-        }
-        .bio-box::before { content: "BIO_LOG //"; position: absolute; top: 10px; right: 10px; font-size: 0.7rem; opacity: 0.5; }
-        .bio-box:hover { transform: translateX(10px); box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); }
+        h1 { font-family: var(--font-header); font-size: clamp(2.5rem, 4.5vw, 4.5rem); line-height: 1.1; margin-bottom: 30px; text-shadow: 0 0 10px var(--grid-line); }
+        .bio-box { background: var(--card-bg); border-left: 4px solid var(--accent); padding: 35px; backdrop-filter: blur(4px); margin-bottom: 30px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); }
+        .bio-box::before { content: "BIO_LOG //"; position: absolute; top: 10px; right: 10px; font-size: 0.7rem; opacity: 0.5; font-family: var(--font-mono); }
+        .bio-box:hover { transform: translateX(5px); box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); }
         .bio-paragraph { margin-bottom: 20px; }
         .bio-paragraph strong { color: var(--primary); }
-        .cn-sub { display: block; font-family: var(--font-body); font-size: 0.4em; font-weight: 300; opacity: 0.8; letter-spacing: 2px; margin-top: 5px; }
-        .cn-text { font-family: var(--font-body); font-size: 0.95rem; opacity: 0.8; display: block; margin-top: 5px; line-height: 1.6; }
+        .cn-sub { display: block; font-family: var(--font-body); font-size: 0.4em; font-weight: 300; opacity: 0.8; letter-spacing: 2px; margin-top: 5px; color: #ccc; }
+        .cn-text { font-family: var(--font-body); font-size: 1rem; opacity: 0.9; display: block; margin-top: 5px; line-height: 1.6; }
 
-        .control-deck { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-        .btn {
-            background: transparent; border: 1px solid var(--primary); color: var(--primary);
-            padding: 12px 24px; font-family: var(--font-header); font-size: 1rem; cursor: pointer; /* Fallback */
-            cursor: none; /* Hide default, use custom */
-            text-transform: uppercase; position: relative; overflow: hidden; transition: all 0.3s;
-            display: flex; align-items: center; gap: 10px;
-        }
+        .control-deck { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 12px 24px; font-family: var(--font-header); font-size: 1rem; cursor: none; text-transform: uppercase; position: relative; overflow: hidden; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
         .btn:hover { box-shadow: 0 0 15px var(--primary); transform: translateY(-2px); background: rgba(0, 255, 65, 0.1); }
         .btn-accent { border-color: var(--accent); color: var(--accent); }
         .btn-accent:hover { box-shadow: 0 0 15px var(--accent); background: rgba(255, 69, 0, 0.1); }
 
-        /* --- PROJECTS SECTION (NEW) --- */
-        .project-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;
+        /* --- EMBEDDED GAME (Right Column) --- */
+        .hero-game-wrapper { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
+        
+        #game-container { 
+            display: flex; flex-direction: column; align-items: center; gap: 0px; 
+            width: 100%; max-width: 500px; /* Slightly larger game */
+            background: #2a2a2a; padding: 25px 25px 35px 25px; border-radius: 20px; 
+            box-shadow: inset 0 0 10px #000, 0 10px 40px rgba(0,0,0,0.8); border: 2px solid #444; 
         }
-        .project-card {
-            background: rgba(10, 15, 10, 0.9); border: 1px solid #333; position: relative; overflow: hidden; transition: 0.3s;
-        }
-        .project-card:hover { border-color: var(--primary); transform: translateY(-5px); }
-        .project-img {
-            width: 100%; height: 180px; background: #222; position: relative; overflow: hidden;
-        }
-        .project-img::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
-        }
-        .project-content { padding: 20px; }
-        .project-title { font-family: var(--font-header); font-size: 1.2rem; color: #fff; margin-bottom: 5px; }
-        .project-desc { font-size: 0.9rem; color: #ccc; margin-bottom: 15px; line-height: 1.4; }
-        .tech-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
-        .tech-tag { font-size: 0.7rem; padding: 2px 6px; border: 1px solid var(--grid-line); color: var(--primary); }
-        .project-link { 
-            display: inline-block; font-size: 0.8rem; color: var(--accent); text-decoration: none; 
-            border-bottom: 1px dashed var(--accent); transition: 0.3s;
-        }
-        .project-link:hover { color: #fff; border-color: #fff; }
+        
+        #game-screen { position: relative; border: 4px solid #111; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,1); width: 100%; aspect-ratio: 4/3; background: #000; }
+        #game-canvas { display: block; width: 100%; height: 100%; background: #000; image-rendering: pixelated; }
+        #game-screen::before { content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); z-index: 2; background-size: 100% 3px, 3px 100%; pointer-events: none; }
+        #game-screen::after { content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%); z-index: 2; pointer-events: none; }
 
-        .telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
-        .rpm-card {
-            background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px;
-            position: relative; transition: all 0.3s; 
-        }
-        .rpm-card:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
+        #game-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10; cursor: none; text-align: center; }
+        #game-overlay h3 { font-family: var(--font-arcade); color: #fff; margin-bottom: 20px; text-shadow: 4px 4px 0px #000; font-size: 1.2rem; line-height: 1.5; }
+        .blink-text { animation: blink 1s infinite; }
+        
+        #game-ui { display: flex; justify-content: space-between; width: 100%; font-family: var(--font-arcade); font-size: 1rem; color: #fff; margin-bottom: 15px; padding: 0 5px; }
+        .game-controls-mobile { display: none; gap: 5px; margin-top: 15px; }
+        .dpad-row { display: flex; justify-content: center; gap: 5px; width: 100%; }
+        .dpad-btn { width: 50px; height: 50px; background: #333; border: 2px solid #555; color: #aaa; font-size: 1.2rem; border-radius: 8px; cursor: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #111; }
+        .dpad-btn:active { background: #222; box-shadow: 0 1px 0 #111; transform: translateY(3px); }
+
+        /* --- CONTENT SECTIONS --- */
+        .section-title { font-family: var(--font-header); font-size: 2rem; border-bottom: 2px dashed var(--primary); margin: 80px 0 40px 0; padding-bottom: 10px; display: inline-block; margin-left: 20px; }
+        .telemetry-grid, .project-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .telemetry-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .project-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 30px; }
+        
+        .rpm-card, .project-card, .checkpoint { background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px; position: relative; transition: all 0.3s; }
+        .rpm-card:hover, .project-card:hover, .checkpoint:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
         .rpm-gauge { width: 100%; height: 12px; background: #222; margin-top: 15px; transform: skewX(-20deg); border: 1px solid #444; }
         .rpm-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 60%, var(--accent) 90%, var(--danger) 100%); width: 0%; transition: width 1.5s; }
         .rpm-value { position: absolute; right: 15px; top: 25px; font-size: 1.8rem; font-weight: bold; color: var(--accent); font-family: var(--font-header); }
+        
+        .project-img { width: 100%; height: 180px; background: #222; position: relative; overflow: hidden; }
+        .project-img img { width:100%; height:100%; object-fit:cover; filter: grayscale(100%); transition: 0.3s; }
+        .project-card:hover .project-img img { filter: grayscale(0%); }
+        .tech-tag { font-size: 0.7rem; padding: 2px 6px; border: 1px solid var(--grid-line); color: var(--primary); margin-right: 5px; }
 
-        .track-container { position: relative; max-width: 900px; margin: 0 auto; padding-left: 50px; }
+        .track-container { position: relative; max-width: 900px; margin: 0 auto; padding-left: 50px; padding-right: 20px; }
         .track-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
-        .checkpoint {
-            position: relative; margin-bottom: 60px; background: var(--card-bg); border: 1px solid var(--grid-line);
-            padding: 25px; margin-left: 20px; transition: all 0.3s; cursor: default;
-        }
-        .checkpoint:hover { transform: translateX(10px); border-color: var(--accent); }
-        .checkpoint::before {
-            content: ''; position: absolute; left: -26px; top: 30px; width: 12px; height: 12px;
-            background: var(--bg-color); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); z-index: 2;
-        }
+        .checkpoint::before { content: ''; position: absolute; left: -26px; top: 30px; width: 12px; height: 12px; background: var(--bg-color); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); z-index: 2; }
         .event-tag { background: var(--primary); color: #000; padding: 2px 8px; font-size: 0.75rem; font-weight: bold; display: inline-block; font-family: var(--font-header); margin-bottom: 10px; }
-
         .summit-card { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-        .summit-visual {
-            flex: 1 1 300px; min-height: 200px; background: #111;
-            border: 1px solid var(--grid-line); display: flex; align-items: center; justify-content: center;
-            overflow: hidden; position: relative;
-        }
+        .summit-visual { flex: 1 1 300px; min-height: 200px; background: #111; border: 1px solid var(--grid-line); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
         .summit-visual img { width: 100%; height: auto; display: block; filter: grayscale(100%) contrast(1.2); transition: 0.5s; }
         .summit-visual:hover img { filter: grayscale(0%); }
         .summit-content { flex: 2 1 300px; }
-        .summit-title { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; font-family: var(--font-header); }
-        .summit-abstract { color: #ccc; font-size: 1rem; margin-bottom: 20px; line-height: 1.6; }
         .stats-row { display: flex; gap: 20px; margin-bottom: 20px; border-top: 1px dashed #333; padding-top: 10px; }
         .stat-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
         .stat-item i { color: var(--accent); }
         .action-row { display: flex; gap: 10px; }
-        .btn-small { padding: 8px 16px; font-size: 0.8rem; background: transparent; border: 1px solid var(--primary); color: var(--primary); cursor: none; }
-        .btn-small:hover { background: var(--primary); color: #000; }
 
         /* --- MODAL SYSTEM --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
-            z-index: 2000; display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s;
-        }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        .modal-window {
-            width: 800px; max-width: 90%; max-height: 90vh; overflow-y: auto;
-            background: var(--modal-bg); border: 2px solid var(--primary);
-            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); padding: 0;
-            transform: scale(0.9); transition: transform 0.3s; position: relative;
-        }
+        .modal-window { width: 800px; max-width: 90%; max-height: 90vh; overflow-y: auto; background: var(--modal-bg); border: 2px solid var(--primary); box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); padding: 0; transform: scale(0.9); transition: transform 0.3s; position: relative; margin: auto; }
         .modal-overlay.active .modal-window { transform: scale(1); }
-        .modal-header {
-            background: var(--primary); color: #000; padding: 10px 20px;
-            font-family: var(--font-header); font-weight: bold;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .modal-close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #000; font-weight: bold; }
+        .modal-header { background: var(--primary); color: #000; padding: 10px 20px; font-family: var(--font-header); font-weight: bold; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+        .modal-close-btn { background: none; border: none; font-size: 1.2rem; cursor: none; color: #000; font-weight: bold; }
         .modal-content { padding: 30px; font-family: var(--font-mono); }
         
+        /* Modal specific adjustments */
         .terminal-log { background: #000; padding: 15px; border: 1px solid #333; color: #ccc; font-size: 0.9rem; margin-top: 10px; height: 200px; overflow-y: scroll; font-family: monospace; }
-        .terminal-line { margin-bottom: 5px; border-bottom: 1px solid #111; padding-bottom: 2px; }
-        .success { color: var(--primary); }
-        .warning { color: var(--accent); }
-        
-        .video-placeholder {
-            background: #000; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center;
-            border: 1px solid #333; margin-bottom: 20px;
-        }
-        .play-icon { font-size: 50px; color: var(--primary); cursor: pointer; transition: 0.3s; }
-        .play-icon:hover { color: var(--accent); transform: scale(1.1); }
-
-        /* --- IG MODAL STYLES --- */
-        #modal-instagram .modal-window {
-            margin-bottom: 10vh; /* Lift the IG modal higher visually */
-        }
+        .video-placeholder { background: #000; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; margin-bottom: 20px; }
         .ig-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #333; }
         .ig-pfp { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); }
         .ig-pfp img { width: 100%; height: 100%; object-fit: cover; }
         .ig-info { flex: 1; }
         .ig-stats { display: flex; gap: 20px; margin: 10px 0; font-size: 0.9rem; }
-        .ig-stats strong { color: #fff; margin-right: 5px; }
         .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .ig-post { aspect-ratio: 1; background: #222; position: relative; overflow: hidden; cursor: pointer; }
+        .ig-post { aspect-ratio: 1; background: #222; position: relative; overflow: hidden; cursor: none; }
         .ig-post img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; filter: grayscale(50%); }
         .ig-post:hover img { filter: grayscale(0%); transform: scale(1.1); }
-
-        /* --- RESUME MODAL STYLES --- */
+        .chat-container { display: flex; flex-direction: column; height: 400px; }
+        .chat-history { flex: 1; overflow-y: auto; border: 1px solid #333; padding: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 10px; }
+        .chat-message { max-width: 80%; padding: 10px; border-radius: 10px; font-size: 0.9rem; line-height: 1.4; position: relative; }
+        .chat-message.user { align-self: flex-end; background: var(--primary); color: #000; border-bottom-right-radius: 0; }
+        .chat-message.ai { align-self: flex-start; background: #222; color: #fff; border: 1px solid var(--primary); border-bottom-left-radius: 0; }
+        .chat-input-area { display: flex; gap: 10px; }
+        .chat-input { flex: 1; background: #000; border: 1px solid var(--primary); color: var(--primary); padding: 10px; font-family: var(--font-mono); outline: none; }
+        .typing-indicator { font-style: italic; color: #888; font-size: 0.8rem; margin-top: 5px; display: none; }
+        
         .resume-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
         .resume-status { font-size: 0.8rem; background: var(--primary); color: #000; padding: 2px 8px; font-weight: bold; }
         .resume-section { margin-bottom: 30px; }
@@ -319,31 +210,9 @@
         .skill-matrix { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-tag { background: #111; border: 1px solid var(--grid-line); padding: 5px 10px; font-size: 0.8rem; color: var(--primary); }
 
-        /* --- AI CHAT STYLES --- */
-        .chat-container { display: flex; flex-direction: column; height: 400px; }
-        .chat-history { flex: 1; overflow-y: auto; border: 1px solid #333; padding: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 10px; }
-        .chat-message { max-width: 80%; padding: 10px; border-radius: 10px; font-size: 0.9rem; line-height: 1.4; position: relative; }
-        .chat-message.user { align-self: flex-end; background: var(--primary); color: #000; border-bottom-right-radius: 0; }
-        .chat-message.ai { align-self: flex-start; background: #222; color: #fff; border: 1px solid var(--primary); border-bottom-left-radius: 0; }
-        .chat-input-area { display: flex; gap: 10px; }
-        .chat-input { flex: 1; background: #000; border: 1px solid var(--primary); color: var(--primary); padding: 10px; font-family: var(--font-mono); outline: none; }
-        .chat-input:focus { box-shadow: 0 0 10px var(--primary); }
-        .typing-indicator { font-style: italic; color: #888; font-size: 0.8rem; margin-top: 5px; display: none; }
-
-        /* --- DRAGGABLE BUTTON STYLES --- */
-        .debug-toggle {
-            position: fixed; bottom: 20px; right: 20px; 
-            background: rgba(0,0,0,0.8); border: 1px solid var(--primary);
-            color: var(--primary); padding: 10px 20px; 
-            cursor: move; /* Changed cursor to indicate dragging */
-            font-family: var(--font-mono); text-transform: uppercase;
-            z-index: 100; transition: 0.3s; backdrop-filter: blur(5px);
-            user-select: none; /* Prevent text selection while dragging */
-            touch-action: none; /* Better touch support */
-        }
+        /* --- DRAGGABLE BUTTON --- */
+        .debug-toggle { position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.8); border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; cursor: move; font-family: var(--font-mono); text-transform: uppercase; z-index: 100; transition: 0.3s; backdrop-filter: blur(5px); user-select: none; touch-action: none; }
         .debug-toggle:hover { background: var(--primary); color: #000; }
-        .debug-toggle:active { transform: scale(0.95); }
-
         .dog-popup { position: fixed; bottom: 80px; right: 20px; width: 250px; display: none; z-index: 99; animation: popUp 0.5s; }
         .dog-bubble { background: #fff; color: #000; padding: 15px; border-radius: 15px; border-bottom-right-radius: 0; margin-bottom: 10px; font-size: 0.95rem; font-family: var(--font-body); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
         .pixel-dog { font-size: 60px; text-align: right; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); animation: bounce 0.6s infinite alternate; }
@@ -354,16 +223,13 @@
 
         footer { text-align: center; padding: 50px 0; border-top: 1px solid var(--grid-line); margin-top: 50px; font-family: var(--font-body); color: #666; }
 
-        @media (max-width: 768px) {
-            .hero-section { padding-top: 120px; }
-            h1 { font-size: 2.5rem; }
-            .track-container { padding-left: 20px; }
-            .control-deck { justify-content: center; }
-            #f1-track { display: none; }
-            .modal-window { width: 95%; }
-            .nav-links { display: none; }
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-game-wrapper { margin-top: 40px; }
+            .game-controls-mobile { display: flex; flex-direction: column; }
             .resume-item { flex-direction: column; gap: 5px; }
             .resume-date { width: 100%; text-align: left; margin-bottom: 5px; color: var(--accent); }
+            #f1-track { display: none; }
         }
     </style>
 </head>
@@ -383,558 +249,365 @@
     <div class="scanlines"></div>
     <div id="traffic-layer"></div>
     <div id="canvas-container"></div>
-    
-    <!-- F1 SCROLLBAR -->
-    <div id="f1-track">
-        <div id="f1-car">🏎️</div>
-    </div>
+    <div id="f1-track"><div id="f1-car">🏎️</div></div>
 
     <!-- NAVIGATION BAR -->
     <nav id="nav-bar">
-        <div class="nav-logo">GLOBAL_TELEMETRY // ETHAN</div>
+        <div class="nav-logo">GLOBAL_TELEMETRY // CHELSEA</div>
         <div class="nav-links">
             <a href="#hero" class="nav-link">Home</a>
             <a href="#skills" class="nav-link">Telemetry</a>
-            <a href="#projects" class="nav-link">Ops</a> <!-- Added Projects Link -->
-            <a href="#journey" class="nav-link">Journey</a>
+            <a href="#projects" class="nav-link">Ops</a>
             <a href="#pitstop" class="nav-link">Pit Stop</a>
         </div>
     </nav>
 
     <!-- UI LAYER -->
     <div id="ui-layer">
-        
-        <!-- Hero Section -->
+        <!-- Hero Section (GRID LAYOUT) -->
         <section id="hero" class="hero-section interactive-area">
-            <h1>
-                BRIDGING CODE,<br>
-                CULTURE & <span class="highlight">WORLD</span>.
-                <span class="cn-sub">Global Tech Liaison & Software Engineer</span>
-            </h1>
-            
-            <div class="bio-box">
-                <div class="bio-paragraph">
-                    <p class="en">> <strong>Driven by Logic, Fueled by Curiosity.</strong></p>
-                    <p class="cn-text">邏輯驅動，好奇引燃。</p>
-                </div>
-                
-                <div class="bio-paragraph">
-                    <p class="en">> To me, software development shares a soul with Formula 1. It’s not just about speed; it’s about the <strong>relentless pursuit of optimization</strong>.</p>
-                    <p class="cn-text">對我而言，軟體開發與 F1 賽車有著相同的靈魂。這不僅關乎速度，更在於對優化的極致追求。</p>
+            <div class="hero-grid">
+                <!-- LEFT COLUMN: Content -->
+                <div class="hero-content">
+                    <h1>
+                        BRIDGING CODE,<br>
+                        CULTURE & <span class="highlight">WORLD</span>.
+                        <span class="cn-sub">Global Tech Liaison & Software Engineer</span>
+                    </h1>
+                    
+                    <div class="bio-box">
+                        <div class="bio-paragraph">
+                            <p class="en">> <strong>Driven by Logic, Fueled by Curiosity.</strong></p>
+                            <p class="cn-text">邏輯驅動，好奇引燃。</p>
+                        </div>
+                        <div class="bio-paragraph">
+                            <p class="en">> To me, software development shares a soul with Formula 1. It’s not just about speed; it’s about the <strong>relentless pursuit of optimization</strong>.</p>
+                            <p class="cn-text">對我而言，軟體開發與 F1 賽車有著相同的靈魂。這不僅關乎速度，更在於對優化的極致追求。</p>
+                        </div>
+                    </div>
+
+                    <div class="control-deck">
+                        <button class="btn btn-accent" onclick="activateTurbo()">⚡ TURBO BOOST <span style="font-size:0.6em">加速模式</span></button>
+                        <button class="btn" onclick="openModal('modal-ai')">✨ NEURAL LINK <span style="font-size:0.6em">AI 助手</span></button>
+                        <button class="btn" onclick="openModal('modal-instagram')"><i class="fab fa-instagram"></i> INSTAGRAM</button>
+                        <button class="btn" onclick="openModal('modal-resume')"><i class="fas fa-file-alt"></i> RESUME</button>
+                    </div>
                 </div>
 
-                <div class="bio-paragraph">
-                    <p class="en">> My journey took me from the US to international summits. These experiences taught me that <strong>code is a language, but communication is the bridge.</strong></p>
-                    <p class="cn-text">從美國留學的跨文化適應，到國際高峰會的舞台。這些經歷教會我：程式碼是語言，而溝通是橋樑。</p>
+                <!-- RIGHT COLUMN: Embedded Game -->
+                <div class="hero-game-wrapper">
+                    <div id="game-container">
+                        <div id="game-ui">
+                            <span><span style="color:#0ff;">SCORE:</span> <span id="score-val">0</span></span>
+                            <span id="game-msg" style="color: var(--danger); display:none;">POISONED!</span>
+                        </div>
+                        <div id="game-screen" onclick="if(!isGameRunning && document.getElementById('game-overlay').style.display !== 'none') startGame()">
+                            <canvas id="game-canvas" width="400" height="300"></canvas>
+                            <!-- Click to Start Overlay -->
+                            <div id="game-overlay">
+                                <h3 class="blink-text">INSERT COIN<br><span style="font-size:0.8em; color:#aaa;">(CLICK TO START)</span></h3>
+                                <p style="color:#0ff; font-size:0.8rem; font-family:var(--font-arcade);">RETRO SNAKE V1.0</p>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #888; text-align:center; font-family:var(--font-mono);">ARROWS TO MOVE</p>
+                        
+                        <!-- Mobile Controls -->
+                        <div class="game-controls-mobile">
+                            <div class="dpad-row"><button class="dpad-btn" onclick="handleInput('ArrowUp')">▲</button></div>
+                            <div class="dpad-row">
+                                <button class="dpad-btn" onclick="handleInput('ArrowLeft')">◀</button>
+                                <button class="dpad-btn" onclick="handleInput('ArrowDown')">▼</button>
+                                <button class="dpad-btn" onclick="handleInput('ArrowRight')">▶</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <div class="control-deck">
-                <button class="btn btn-accent" onclick="activateTurbo()">
-                    ⚡ TURBO BOOST <span style="font-size:0.6em">加速模式</span>
-                </button>
-                <button class="btn" onclick="openModal('modal-ai')">
-                    ✨ NEURAL LINK <span style="font-size:0.6em">AI 助手</span>
-                </button>
-                <button class="btn" onclick="openModal('modal-instagram')">
-                    <i class="fab fa-instagram"></i> INSTAGRAM <span style="font-size:0.6em">社交媒體</span>
-                </button>
-                <button class="btn" onclick="openModal('modal-resume')">
-                    <i class="fas fa-file-alt"></i> RESUME <span style="font-size:0.6em">簡歷</span>
-                </button>
             </div>
         </section>
 
         <!-- Skills Section -->
         <section id="skills" class="interactive-area">
-            <h2 class="section-title">ENGINE TELEMETRY <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">技能參數</span></h2>
+            <h2 class="section-title">ENGINE TELEMETRY</h2>
             <div class="telemetry-grid">
-                <div class="rpm-card" onclick="openModal('modal-resume')">
-                    <div class="rpm-value">95%</div>
-                    <h3>REACT / NEXT.JS</h3>
-                    <span class="cn-text">Frontend Architecture</span>
-                    <div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div>
-                </div>
-                <div class="rpm-card">
-                    <div class="rpm-value">88%</div>
-                    <h3>WEBGL / THREE.JS</h3>
-                    <span class="cn-text">3D Visualization</span>
-                    <div class="rpm-gauge"><div class="rpm-fill" style="width: 88%"></div></div>
-                </div>
-                <div class="rpm-card">
-                    <div class="rpm-value">92%</div>
-                    <h3>UI / UX DESIGN</h3>
-                    <span class="cn-text">Interface Design</span>
-                    <div class="rpm-gauge"><div class="rpm-fill" style="width: 92%"></div></div>
-                </div>
-                 <div class="rpm-card">
-                    <div class="rpm-value">100%</div>
-                    <h3>COMMUNICATION</h3>
-                    <span class="cn-text">Cross-Cultural Bridge</span>
-                    <div class="rpm-gauge"><div class="rpm-fill" style="width: 100%"></div></div>
-                </div>
+                <div class="rpm-card"><div class="rpm-value">95%</div><h3>REACT / NEXT.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div></div>
+                <div class="rpm-card"><div class="rpm-value">88%</div><h3>WEBGL / THREE.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 88%"></div></div></div>
+                <div class="rpm-card"><div class="rpm-value">92%</div><h3>UI / UX DESIGN</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 92%"></div></div></div>
             </div>
         </section>
 
-        <!-- NEW PROJECTS SECTION -->
+        <!-- Projects Section -->
         <section id="projects" class="interactive-area">
-            <h2 class="section-title">ACTIVE OPERATIONS <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">專案任務</span></h2>
+            <h2 class="section-title">ACTIVE OPERATIONS</h2>
             <div class="project-grid">
-                <!-- Project 1 -->
                 <div class="project-card">
-                    <div class="project-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" style="width:100%; height:100%; object-fit:cover;" alt="Dash"></div>
+                    <div class="project-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dash"></div>
                     <div class="project-content">
                         <h3 class="project-title">F1 Telemetry Dashboard</h3>
-                        <p class="project-desc">Real-time data visualization platform for race strategy analysis using D3.js and React.</p>
-                        <div class="tech-tags">
-                            <span class="tech-tag">REACT</span><span class="tech-tag">D3.JS</span><span class="tech-tag">WEBSOCKET</span>
-                        </div>
-                        <a href="#" class="project-link">VIEW MISSION DATA >></a>
+                        <p class="project-desc">Real-time data visualization platform.</p>
+                        <div class="tech-tags"><span class="tech-tag">REACT</span><span class="tech-tag">D3.JS</span></div>
                     </div>
                 </div>
-                <!-- Project 2 -->
                 <div class="project-card">
-                    <div class="project-img"><img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&q=80" style="width:100%; height:100%; object-fit:cover;" alt="Summit"></div>
+                    <div class="project-img"><img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&q=80" alt="Summit"></div>
                     <div class="project-content">
                         <h3 class="project-title">Summit 2024 Portal</h3>
-                        <p class="project-desc">Official event portal for the Global Youth Summit, featuring 3D interactive globe and live streaming.</p>
-                        <div class="tech-tags">
-                            <span class="tech-tag">NEXT.JS</span><span class="tech-tag">THREE.JS</span><span class="tech-tag">AWS</span>
-                        </div>
-                        <a href="#" class="project-link">VIEW MISSION DATA >></a>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-img"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80" style="width:100%; height:100%; object-fit:cover;" alt="AI"></div>
-                    <div class="project-content">
-                        <h3 class="project-title">Neural Link AI</h3>
-                        <p class="project-desc">A conversational AI interface integrated into portfolio sites for interactive storytelling.</p>
-                        <div class="tech-tags">
-                            <span class="tech-tag">PYTHON</span><span class="tech-tag">OPENAI</span><span class="tech-tag">VEC.DB</span>
-                        </div>
-                        <a href="#" class="project-link">VIEW MISSION DATA >></a>
+                        <p class="project-desc">Official event portal for the Global Youth Summit.</p>
+                        <div class="tech-tags"><span class="tech-tag">NEXT.JS</span><span class="tech-tag">THREE.JS</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Journey Section -->
-        <section id="journey" class="interactive-area" style="padding-bottom: 50px;">
-            <h2 class="section-title">TRACK DATA (JOURNEY) <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">生涯軌跡</span></h2>
-            <div class="track-container">
-                <div class="track-line"></div>
-                
-                <div class="checkpoint">
-                    <span class="event-tag">CURRENT LAP // 當前圈速</span>
-                    <h3>Full Stack Developer</h3>
-                    <p class="cn-text">Optimizing performance and building scalable architecture for global clients.</p>
-                </div>
-
-                <div class="checkpoint" style="border-color: var(--accent);">
-                    <span class="event-tag" style="background: var(--accent);">🏆 FLAG: CHECKERED // 揮旗時刻</span>
-                    
-                    <div class="summit-card">
-                        <div class="summit-visual">
-                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop" alt="Speaking at Summit">
-                            <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); padding: 5px; font-size: 0.8rem;">
-                                🎤 KEYNOTE SPEAKER
-                            </div>
-                        </div>
-
-                        <div class="summit-content">
-                            <h3 class="summit-title">Global Youth Summit 2024</h3>
-                            <p style="color: #fff; font-weight: bold; margin-bottom: 5px;">New York, USA</p>
-                            <p class="summit-abstract">
-                                Presented insights on the intersection of technology policy and cross-cultural communication. Led a panel discussion on how digital tools can bridge gaps in international relations.
-                                <span class="cn-text">擔任專題講者，探討技術政策與跨文化溝通的交集。主持關於數位工具如何縮小國際關係差距的小組討論。</span>
-                            </p>
-
-                            <div class="stats-row">
-                                <div class="stat-item"><i class="fas fa-globe-americas"></i> 30+ Countries</div>
-                                <div class="stat-item"><i class="fas fa-users"></i> 500+ Audience</div>
-                            </div>
-
-                            <div class="action-row">
-                                <button class="btn btn-small btn-accent" onclick="openModal('modal-download')">
-                                    <i class="fas fa-download"></i> SLIDES
-                                </button>
-                                <button class="btn btn-small" onclick="openModal('modal-video')">
-                                    <i class="fas fa-play"></i> RECORDING
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="checkpoint">
-                    <span class="event-tag">PIT STOP: USA // 美國站</span>
-                    <h3>M.S. Computer Science</h3>
-                    <p>Specialized in Human-Computer Interaction.</p>
-                    <p class="cn-text">專攻人機互動 (HCI)，在跨文化環境中磨練獨立解決問題的能力。</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- THE PIT STOP SECTION -->
+        <!-- Pitstop Section -->
         <section id="pitstop" class="interactive-area" style="padding-bottom: 80px;">
-            <h2 class="section-title">THE PIT STOP <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">OFFLINE MODE</span></h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
-                <!-- Dog Card -->
+            <h2 class="section-title">THE PIT STOP</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; padding: 0 20px;">
                 <div class="rpm-card" style="text-align: center;">
-                    <div style="width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent);">
-                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Buddy">
-                    </div>
-                    <h3 style="color: var(--accent);">BUDDY</h3>
-                    <span class="cn-text" style="font-weight: bold; letter-spacing: 2px;">CHIEF HAPPINESS OFFICER</span>
-                    <p style="margin-top: 15px; font-size: 0.9rem; color: #ccc; line-height: 1.6;">
-                        "Meeting my daily quota of walks and belly rubs. The best debugger I know—always listening, never judging."
-                    </p>
+                    <div style="width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent);"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Buddy"></div>
+                    <h3 style="color: var(--accent);">BUDDY</h3><span class="cn-text">CHIEF HAPPINESS OFFICER</span>
                 </div>
-                
-                <!-- F1 Card -->
                 <div class="rpm-card" style="text-align: center;">
-                     <div style="width: 100px; height: 100px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; background: #111; border-radius: 50%; border: 3px solid var(--primary);">
-                        <i class="fas fa-flag-checkered" style="font-size: 40px; color: var(--primary);"></i>
-                    </div>
-                    <h3 style="color: var(--primary);">F1 STRATEGIST</h3>
-                    <span class="cn-text" style="font-weight: bold; letter-spacing: 2px;">ARMCHAIR DIVISION</span>
-                    <p style="margin-top: 15px; font-size: 0.9rem; color: #ccc; line-height: 1.6;">
-                        Analyzing tire degradation and undercut strategies. Currently supporting the fastest car on the grid.
-                        <br><span style="color: var(--danger); font-size: 0.8em;">LIGHTS OUT AND AWAY WE GO!</span>
-                    </p>
+                     <div style="width: 100px; height: 100px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; background: #111; border-radius: 50%; border: 3px solid var(--primary);"><i class="fas fa-flag-checkered" style="font-size: 40px; color: var(--primary);"></i></div>
+                    <h3 style="color: var(--primary);">F1 STRATEGIST</h3><span class="cn-text">ARMCHAIR DIVISION</span>
                 </div>
             </div>
         </section>
 
-        <!-- Hidden Header for clock reference -->
-        <header class="hud-header">
-            <div>Global Telemetry // <span class="highlight">ONLINE</span></div>
-            <div class="system-status">
-                <span id="clock">00:00:00 UTC</span>
-                <div>SYS: <span class="highlight">NOMINAL</span></div>
-                <div>NET: <span class="status-light"></span></div>
-            </div>
-        </header>
-
-        <footer>
-            <p>© 2024 Yi-Chen (Ethan) Wang. ALL SYSTEMS NOMINAL.</p>
-            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;"><a href="mailto:hello@example.com" style="color: inherit; text-decoration: none;">hello@example.com</a></p>
-        </footer>
+        <footer><p>© 2024 Chelsea. ALL SYSTEMS NOMINAL.</p></footer>
     </div>
 
     <!-- MODALS -->
-    <!-- AI Chat Modal -->
-    <div id="modal-ai" class="modal-overlay">
-        <div class="modal-window">
-            <div class="modal-header">
-                <span>// NEURAL_UPLINK_ESTABLISHED</span>
-                <button class="modal-close-btn" onclick="closeModal('modal-ai')">[X]</button>
-            </div>
-            <div class="modal-content">
-                <h3>AI ASSISTANT ONLINE.</h3>
-                <p>Ask me anything about Ethan's experience, skills, or F1 strategies.</p>
-                <div class="chat-container">
-                    <div class="chat-history" id="chat-history">
-                        <div class="chat-message ai">Hello! I am Ethan's digital avatar. Accessing personnel files... How can I assist you today?</div>
-                    </div>
-                    <div class="typing-indicator" id="typing-indicator">AI is processing...</div>
-                    <div class="chat-input-area">
-                        <input type="text" id="chat-input" class="chat-input" placeholder="Enter query (e.g., 'What is his tech stack?')...">
-                        <button class="btn btn-small" onclick="sendMessage()">SEND</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- RESUME MODAL -->
+    <div id="modal-ai" class="modal-overlay"><div class="modal-window"><div class="modal-header"><span>// NEURAL_UPLINK</span><button class="modal-close-btn" onclick="closeModal('modal-ai')">[X]</button></div><div class="modal-content"><h3>AI ASSISTANT ONLINE.</h3><div class="chat-container"><div class="chat-history" id="chat-history"><div class="chat-message ai">Systems online. Ask me about Chelsea's data.</div></div><div class="typing-indicator" id="typing-indicator">Processing...</div><div class="chat-input-area"><input type="text" id="chat-input" class="chat-input" placeholder="Query..."><button class="btn btn-small" onclick="sendMessage()">SEND</button></div></div></div></div></div>
+    
     <div id="modal-resume" class="modal-overlay">
         <div class="modal-window">
-            <div class="modal-header">
-                <span style="letter-spacing: 2px;">// PERSONNEL_FILE_RETRIEVAL</span>
-                <button class="modal-close-btn" onclick="closeModal('modal-resume')">[X]</button>
-            </div>
+            <div class="modal-header"><span>// PERSONNEL_FILE</span><button class="modal-close-btn" onclick="closeModal('modal-resume')">[X]</button></div>
             <div class="modal-content">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 20px; margin-bottom: 20px;">
-                    <div>
-                        <h2 style="font-family: var(--font-header); font-size: 1.8rem; color: var(--primary); margin: 0;">WANG, YI-CHEN</h2>
-                        <span style="font-size: 0.9rem; color: #888;">CODENAME: ETHAN // CLEARANCE: LEVEL 5</span>
-                    </div>
-                    <div style="text-align: right;">
-                        <span class="resume-status">STATUS: ACTIVE</span>
-                        <div style="font-size: 0.8rem; color: var(--accent); margin-top: 5px;">ENCRYPTED CONNECTION</div>
-                    </div>
+                <div class="resume-header-row">
+                    <div><h2 style="font-family: var(--font-header); font-size: 1.8rem; color: var(--primary); margin: 0;">CHELSEA</h2><span style="font-size: 0.9rem; color: #888;">CODENAME: CHELSEA</span></div>
+                    <span class="resume-status">ACTIVE</span>
                 </div>
                 <div class="resume-section">
-                    <h4>// MISSION HISTORY (EXPERIENCE)</h4>
-                    <div class="resume-item">
-                        <div class="resume-date">2023 - PRESENT</div>
-                        <div class="resume-detail"><h5>Full Stack Developer & Consultant</h5><p>Architecting scalable web solutions for global clients using Next.js and Cloud Infrastructure.</p></div>
-                    </div>
-                    <div class="resume-item">
-                        <div class="resume-date">AUG 2024</div>
-                        <div class="resume-detail"><h5>Keynote Speaker @ Global Youth Summit</h5><p>Delivered keynote on "Tech Policy & Cross-Cultural Bridges".</p></div>
-                    </div>
+                    <h4>// MISSION HISTORY</h4>
+                    <div class="resume-item"><div class="resume-date">2023 - PRESENT</div><div class="resume-detail"><h5>Full Stack Developer</h5><p>Building scalable web architectures.</p></div></div>
+                    <div class="resume-item"><div class="resume-date">AUG 2024</div><div class="resume-detail"><h5>Keynote Speaker @ Global Youth Summit</h5><p>Delivered keynote on "Tech Policy & Cross-Cultural Bridges".</p></div></div>
                 </div>
                 <div class="resume-section">
-                    <h4>// TACTICAL LOADOUT (SKILLS)</h4>
-                    <div class="skill-matrix">
-                        <span class="skill-tag">JavaScript / TypeScript</span><span class="skill-tag">React / Next.js</span><span class="skill-tag">Three.js / WebGL</span>
-                    </div>
+                    <h4>// LOADOUT</h4>
+                    <div class="skill-matrix"><span class="skill-tag">JS/TS</span><span class="skill-tag">React</span><span class="skill-tag">WebGL</span><span class="skill-tag">Python</span></div>
+                </div>
+                <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #444; padding-top: 20px;">
+                    <button class="btn btn-small" onclick="openModal('modal-download')"><i class="fas fa-download"></i> DOWNLOAD FULL PDF</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Instagram Modal -->
     <div id="modal-instagram" class="modal-overlay">
         <div class="modal-window">
-            <div class="modal-header">
-                <span>// SOCIAL_LINK: INSTAGRAM</span>
-                <button class="modal-close-btn" onclick="closeModal('modal-instagram')">[X]</button>
-            </div>
+            <div class="modal-header"><span>// SOCIAL_LINK</span><button class="modal-close-btn" onclick="closeModal('modal-instagram')">[X]</button></div>
             <div class="modal-content">
                 <div class="ig-header">
-                    <div class="ig-pfp"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Profile"></div>
-                    <div class="ig-info">
-                        <h3 style="font-size: 1.2rem; color: var(--primary);">ethan.dev <i class="fas fa-check-circle" style="color: var(--accent); font-size: 0.8rem;"></i></h3>
-                        <div class="ig-stats"><span><strong>42</strong> Posts</span><span><strong>1.2k</strong> Followers</span></div>
-                        <p style="font-size: 0.9rem; color: #ccc;">Bridging Code & Culture 🇹🇼🇺🇸 | F1 Fan 🏎️</p>
-                    </div>
+                    <div class="ig-pfp"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=200" alt="PFP"></div>
+                    <div class="ig-info"><h3>chelsea.dev <i class="fas fa-check-circle" style="color:var(--accent);"></i></h3><div class="ig-stats"><span><strong>42</strong> Posts</span><span><strong>1.2k</strong> Followers</span></div><p style="color:#ccc; font-size:0.9rem;">Coder | F1 | Dog</p></div>
                 </div>
                 <div class="ig-grid">
-                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80" alt="Code"></div>
-                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1544531696-605704153020?w=400&q=80" alt="Summit"></div>
-                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&q=80" alt="Dog"></div>
+                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="1"></div>
+                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1544531696-605704153020?w=400" alt="2"></div>
+                    <div class="ig-post"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=400" alt="3"></div>
                 </div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-small" style="display: inline-block;">FOLLOW</button></div>
             </div>
         </div>
     </div>
 
-    <!-- Other Modals -->
-    <div id="modal-video" class="modal-overlay"><div class="modal-window"><div class="modal-header"><span>// MISSION_REPLAY_LOG</span><button class="modal-close-btn" onclick="closeModal('modal-video')">[X]</button></div><div class="modal-content"><h3>KEYNOTE SPEECH: BRIDGE BETWEEN WORLDS</h3><div class="video-placeholder"><i class="fas fa-play-circle play-icon"></i></div></div></div></div>
-    <div id="modal-download" class="modal-overlay"><div class="modal-window"><div class="modal-header"><span>// DATA_ARCHIVE_RETRIEVAL</span><button class="modal-close-btn" onclick="closeModal('modal-download')">[X]</button></div><div class="modal-content"><h3>DOWNLOADING SECURE ASSETS...</h3><div style="background: #111; padding: 20px; text-align: center;"><i class="fas fa-file-pdf" style="font-size: 40px; color: var(--accent);"></i><br><span>Summit_2024.pdf</span></div></div></div></div>
+    <!-- Download Modal -->
+    <div id="modal-download" class="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-header"><span>// DATA_ARCHIVE</span><button class="modal-close-btn" onclick="closeModal('modal-download')">[X]</button></div>
+            <div class="modal-content"><h3>DOWNLOADING ASSETS...</h3><div style="background: #111; padding: 20px; text-align: center;"><i class="fas fa-file-pdf" style="font-size: 40px; color: var(--accent);"></i><br><span>Resume_Chelsea_2024.pdf</span><br><br><button class="btn btn-small">CONFIRM</button></div></div>
+        </div>
+    </div>
 
-    <!-- Draggable Debug Button (Fixed Logic) -->
-    <button class="debug-toggle interactive-area" onclick="toggleDebugMode()" title="Drag to move / Click to toggle">
+    <!-- Draggable Debug Button -->
+    <button class="debug-toggle interactive-area" title="Drag to move / Click to toggle">
         [ ⚠ DEBUG MODE / 偵錯模式 ]
     </button>
 
     <div class="dog-popup" id="dog-popup">
-        <div class="dog-bubble">
-            <strong>Woof!</strong> I'm the real boss here.<br>
-            <span class="cn-text">汪！其實我才是真正的老闆。</span><br>
-            <a href="mailto:your@email.com" style="color:blue;">Email my human</a>
-        </div>
+        <div class="dog-bubble"><strong>Woof!</strong> I'm the real boss here.<br><span class="cn-text">汪！其實我才是真正的老闆。</span></div>
         <div class="pixel-dog">🐕</div>
     </div>
 
     <script>
-        const apiKey = ""; 
-        const systemContext = "You are an AI assistant for Ethan Wang's portfolio. Answer professionally with a cyberpunk flair.";
+        // --- UTILS ---
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        document.querySelectorAll('.modal-overlay').forEach(o => {
+            o.addEventListener('click', e => { if(e.target === o) o.classList.remove('active'); });
+        });
 
-        // --- SCRAMBLE TEXT LOGIC ---
-        class TextScramble {
-            constructor(el) {
-                this.el = el;
-                this.chars = '!<>-_\\/[]{}—=+*^?#________';
-                this.update = this.update.bind(this);
+        // --- SNAKE GAME LOGIC ---
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const gridSize = 20; const tileCount = canvas.width / gridSize;
+        let snake = [], food = {}, poison = {}, dx = 0, dy = 0, score = 0, gameInterval, isGameRunning = false;
+
+        function startGame() {
+            const overlay = document.getElementById('game-overlay');
+            overlay.innerHTML = `<h3 class="blink-text">CLICK TO START</h3><p style="color:#ccc; font-size:0.8rem;">REFLEX TRAINING MODULE</p>`;
+            overlay.style.display = 'none';
+
+            snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
+            dx = 1; dy = 0; score = 0;
+            document.getElementById('score-val').innerText = score;
+            document.getElementById('game-msg').style.display = 'none';
+            spawnFood(); spawnPoison();
+            isGameRunning = true;
+            if(gameInterval) clearInterval(gameInterval);
+            gameInterval = setInterval(gameLoop, 150);
+        }
+
+        function gameLoop() {
+            if(!isGameRunning) return;
+            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            if (head.x < 0) head.x = tileCount - 1;
+            if (head.x >= tileCount) head.x = 0;
+            if (head.y < 0) head.y = (canvas.height / gridSize) - 1;
+            if (head.y >= (canvas.height / gridSize)) head.y = 0;
+
+            for(let i=0; i<snake.length; i++) if(head.x === snake[i].x && head.y === snake[i].y) { gameOver("CRASHED!"); return; }
+            if(head.x === poison.x && head.y === poison.y) { gameOver("POISONED!"); return; }
+
+            snake.unshift(head);
+            if(head.x === food.x && head.y === food.y) {
+                score += 100; document.getElementById('score-val').innerText = score;
+                if (score >= 300) { gameWin(); return; }
+                spawnFood(); spawnPoison();
+            } else { snake.pop(); }
+            drawGame();
+        }
+
+        function drawGame() {
+            ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.lineWidth = 1; ctx.strokeStyle = '#004444';
+            for(let i=0; i<canvas.width/gridSize; i++) { ctx.beginPath(); ctx.moveTo(i*gridSize, 0); ctx.lineTo(i*gridSize, canvas.height); ctx.stroke(); }
+            for(let i=0; i<canvas.height/gridSize; i++) { ctx.beginPath(); ctx.moveTo(0, i*gridSize); ctx.lineTo(canvas.width, i*gridSize); ctx.stroke(); }
+
+            snake.forEach((part, index) => {
+                ctx.fillStyle = index === 0 ? '#33ff33' : '#00cc00'; 
+                ctx.fillRect(part.x * gridSize + 2, part.y * gridSize + 2, gridSize - 4, gridSize - 4);
+                if (index === 0) { ctx.fillStyle = '#ffff00'; ctx.fillRect(part.x * gridSize + 6, part.y * gridSize + 6, 4, 4); }
+            });
+
+            ctx.fillStyle = '#ff0000'; ctx.fillRect(food.x * gridSize + 4, food.y * gridSize + 6, 12, 10); ctx.fillStyle = '#00ff00'; ctx.fillRect(food.x * gridSize + 8, food.y * gridSize + 2, 4, 4); 
+            ctx.fillStyle = '#aa00ff'; ctx.fillRect(poison.x * gridSize + 6, poison.y * gridSize + 8, 8, 8); ctx.fillStyle = '#fff'; ctx.fillRect(poison.x * gridSize + 8, poison.y * gridSize + 4, 4, 4); 
+        }
+
+        function spawnFood() { food = { x: Math.floor(Math.random() * tileCount), y: Math.floor(Math.random() * (canvas.height/gridSize)) }; for(let part of snake) if(part.x === food.x && part.y === food.y) spawnFood(); }
+        function spawnPoison() { poison = { x: Math.floor(Math.random() * tileCount), y: Math.floor(Math.random() * (canvas.height/gridSize)) }; if(Math.abs(poison.x - snake[0].x) < 5) spawnPoison(); }
+
+        function gameOver(msg) {
+            isGameRunning = false; clearInterval(gameInterval);
+            const msgEl = document.getElementById('game-msg'); msgEl.innerText = msg; msgEl.style.display = 'inline';
+            const overlay = document.getElementById('game-overlay'); overlay.style.display = 'flex'; 
+            overlay.innerHTML = `<h3 class="blink-text" style="color:var(--danger); font-family:var(--font-arcade);">MISSION FAILED</h3><p style="color:#ccc; font-size:0.8rem; font-family:var(--font-mono);">REASON: ${msg}</p><p style="color:#888; font-size:0.8rem; margin-top:5px; font-family:var(--font-mono);">CLICK TO RETRY</p>`;
+        }
+
+        function gameWin() {
+            isGameRunning = false; clearInterval(gameInterval);
+            const overlay = document.getElementById('game-overlay'); overlay.style.display = 'flex';
+            overlay.innerHTML = `<h3 class="blink-text" style="color:#ffd700; text-shadow: 0 0 10px #ffd700; font-family:var(--font-arcade);">MISSION COMPLETE</h3><p style="color:#fff; font-size:1.2rem; font-family:var(--font-mono);">SCORE: ${score}</p><div style="font-size:2rem; margin:10px;">🏆</div><p style="color:#888; font-size:0.8rem; font-family:var(--font-mono);">CLICK TO REPLAY</p>`;
+            if (window.particlesMaterial) {
+                const originalColor = window.particlesMaterial.color.getHex();
+                window.particlesMaterial.color.setHex(0xffd700);
+                setTimeout(() => { window.particlesMaterial.color.setHex(originalColor); }, 3000);
             }
+        }
+        
+        window.addEventListener('keydown', function(e) {
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) > -1 && isGameRunning) {
+                e.preventDefault();
+                handleInput(e.key);
+            }
+        }, false);
+
+        function handleInput(key) {
+            if(!isGameRunning) return;
+            switch(key) {
+                case 'ArrowUp': if(dy !== 1) { dx=0; dy=-1; } break;
+                case 'ArrowDown': if(dy !== -1) { dx=0; dy=1; } break;
+                case 'ArrowLeft': if(dx !== 1) { dx=-1; dy=0; } break;
+                case 'ArrowRight': if(dx !== -1) { dx=1; dy=0; } break;
+            }
+        }
+
+        // --- SCRAMBLE TEXT ---
+        class TextScramble {
+            constructor(el) { this.el = el; this.chars = '!<>-_\\/[]{}—=+*^?#________'; this.update = this.update.bind(this); }
             setText(newText) {
-                const oldText = this.el.innerText;
-                const length = Math.max(oldText.length, newText.length);
+                const oldText = this.el.innerText; const length = Math.max(oldText.length, newText.length);
                 const promise = new Promise((resolve) => this.resolve = resolve);
                 this.queue = [];
                 for (let i = 0; i < length; i++) {
-                    const from = oldText[i] || '';
-                    const to = newText[i] || '';
-                    const start = Math.floor(Math.random() * 40);
-                    const end = start + Math.floor(Math.random() * 40);
+                    const from = oldText[i] || ''; const to = newText[i] || '';
+                    const start = Math.floor(Math.random() * 40); const end = start + Math.floor(Math.random() * 40);
                     this.queue.push({ from, to, start, end });
                 }
-                cancelAnimationFrame(this.frameRequest);
-                this.frame = 0;
-                this.update();
-                return promise;
+                cancelAnimationFrame(this.frameRequest); this.frame = 0; this.update(); return promise;
             }
             update() {
-                let output = '';
-                let complete = 0;
+                let output = ''; let complete = 0;
                 for (let i = 0, n = this.queue.length; i < n; i++) {
                     let { from, to, start, end, char } = this.queue[i];
-                    if (this.frame >= end) {
-                        complete++;
-                        output += to;
-                    } else if (this.frame >= start) {
-                        if (!char || Math.random() < 0.28) {
-                            char = this.randomChar();
-                            this.queue[i].char = char;
-                        }
+                    if (this.frame >= end) { complete++; output += to; } 
+                    else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) { char = this.randomChar(); this.queue[i].char = char; }
                         output += `<span class="dud">${char}</span>`;
-                    } else {
-                        output += from;
-                    }
+                    } else { output += from; }
                 }
                 this.el.innerHTML = output;
-                if (complete === this.queue.length) {
-                    this.resolve();
-                } else {
-                    this.frameRequest = requestAnimationFrame(this.update);
-                    this.frame++;
-                }
+                if (complete === this.queue.length) { this.resolve(); } else { this.frameRequest = requestAnimationFrame(this.update); this.frame++; }
             }
-            randomChar() {
-                return this.chars[Math.floor(Math.random() * this.chars.length)];
-            }
+            randomChar() { return this.chars[Math.floor(Math.random() * this.chars.length)]; }
         }
 
-        async function sendMessage() {
-            const inputField = document.getElementById('chat-input');
-            const history = document.getElementById('chat-history');
-            const indicator = document.getElementById('typing-indicator');
-            const userText = inputField.value.trim();
-            if (!userText) return;
+        // --- DRAGGABLE BUTTON ---
+        const debugBtn = document.querySelector('.debug-toggle');
+        let isDraggingBtn = false, startX, startY, initialLeft, initialTop, hasMoved = false;
+        
+        const addEvent = (el, event, handler) => el.addEventListener(event, handler, {passive: false});
+        addEvent(debugBtn, 'mousedown', dragStart); addEvent(document, 'mousemove', drag); addEvent(document, 'mouseup', dragEnd);
+        addEvent(debugBtn, 'touchstart', dragStart); addEvent(document, 'touchmove', drag); addEvent(document, 'touchend', dragEnd);
 
-            const userMsg = document.createElement('div');
-            userMsg.className = 'chat-message user';
-            userMsg.innerText = userText;
-            history.appendChild(userMsg);
-            inputField.value = '';
-            history.scrollTop = history.scrollHeight;
-            indicator.style.display = 'block';
-
-            try {
-                const responseText = await callGeminiAPI(userText);
-                const aiMsg = document.createElement('div');
-                aiMsg.className = 'chat-message ai';
-                aiMsg.innerText = responseText;
-                history.appendChild(aiMsg);
-            } catch (error) {
-                const errorMsg = document.createElement('div');
-                errorMsg.className = 'chat-message ai';
-                errorMsg.style.color = 'var(--danger)';
-                errorMsg.innerText = "CONNECTION ERROR: Neural Link unstable.";
-                history.appendChild(errorMsg);
-            } finally {
-                indicator.style.display = 'none';
-                history.scrollTop = history.scrollHeight;
-            }
-        }
-
-        async function callGeminiAPI(userPrompt) {
-            try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: userPrompt }] }],
-                        systemInstruction: { parts: [{ text: systemContext }] }
-                    })
-                });
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const data = await response.json();
-                return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
-            } catch (error) { console.error("Gemini API Error:", error); throw error; }
-        }
-
-        document.getElementById('chat-input').addEventListener('keypress', function (e) { if (e.key === 'Enter') sendMessage(); });
-
-        function openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
-        function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+        debugBtn.addEventListener('click', (e) => {
+            if (!hasMoved) toggleDebugMode();
+            else { e.preventDefault(); e.stopImmediatePropagation(); }
         });
 
-        // --- DRAGGABLE BUTTON FIX ---
-        const debugBtn = document.querySelector('.debug-toggle');
-        let isDraggingBtn = false;
-        let startX, startY, initialLeft, initialTop;
-        let hasMoved = false;
-
-        debugBtn.addEventListener('mousedown', dragStart);
-        document.addEventListener('mousemove', drag);
-        document.addEventListener('mouseup', dragEnd);
-        debugBtn.addEventListener('touchstart', dragStart, {passive: false});
-        document.addEventListener('touchmove', drag, {passive: false});
-        document.addEventListener('touchend', dragEnd);
-
         function dragStart(e) {
-            isDraggingBtn = true;
-            hasMoved = false;
-            const rect = debugBtn.getBoundingClientRect();
+            isDraggingBtn = true; hasMoved = false;
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const rect = debugBtn.getBoundingClientRect();
             startX = clientX; startY = clientY;
-            initialLeft = rect.left; initialTop = rect.top;
-            
-            // Prepare for move but don't set position yet to avoid jump
-            debugBtn.style.right = 'auto'; debugBtn.style.bottom = 'auto';
-            debugBtn.style.left = `${initialLeft}px`; debugBtn.style.top = `${initialTop}px`;
-            debugBtn.style.cursor = 'grabbing'; debugBtn.style.transform = 'scale(0.95)';
+            initialLeft = clientX - rect.left; initialTop = clientY - rect.top;
+            debugBtn.style.cursor = 'grabbing';
         }
-
         function drag(e) {
             if (!isDraggingBtn) return;
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const dx = clientX - startX;
-            const dy = clientY - startY;
-
-            // Threshold check: only move if dragged more than 5px
+            const dx = clientX - startX; const dy = clientY - startY;
             if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
                 if (e.cancelable) e.preventDefault();
                 hasMoved = true;
-                debugBtn.style.left = `${initialLeft + dx}px`;
-                debugBtn.style.top = `${initialTop + dy}px`;
+                debugBtn.style.right = 'auto'; debugBtn.style.bottom = 'auto';
+                debugBtn.style.left = `${clientX - initialLeft}px`;
+                debugBtn.style.top = `${initialTop}px`;
             }
         }
-
-        function dragEnd() {
-            if (isDraggingBtn) {
-                isDraggingBtn = false;
-                debugBtn.style.cursor = 'move';
-                debugBtn.style.transform = 'scale(1)';
-            }
-        }
-        
-        debugBtn.addEventListener('click', (e) => {
-            if (hasMoved) { e.stopImmediatePropagation(); e.preventDefault(); }
-        });
-
-        // --- CUSTOM CURSOR LOGIC ---
-        const cursorRing = document.getElementById('cursor-ring');
-        const cursorDot = document.getElementById('cursor-dot');
-        
-        document.addEventListener('mousemove', (e) => {
-            // Move Dot instantly
-            cursorDot.style.left = `${e.clientX - 3}px`;
-            cursorDot.style.top = `${e.clientY - 3}px`;
-            
-            // Move Ring with delay (using GSAP for smoothness)
-            gsap.to(cursorRing, {
-                x: e.clientX - 15,
-                y: e.clientY - 15,
-                duration: 0.15,
-                ease: "power2.out"
-            });
-        });
-
-        // --- BACKGROUND FX ---
-        function spawnCar() {
-            const layer = document.getElementById('traffic-layer');
-            const car = document.createElement('div');
-            car.classList.add('bg-car');
-            car.style.top = Math.random() * window.innerHeight + 'px';
-            const duration = Math.random() * 2 + 1;
-            car.style.transition = `left ${duration}s linear, opacity 0.5s`;
-            car.style.left = '-200px'; car.style.opacity = Math.random() * 0.5 + 0.2;
-            layer.appendChild(car);
-            requestAnimationFrame(() => { car.style.left = window.innerWidth + 200 + 'px'; });
-            setTimeout(() => { car.remove(); }, duration * 1000);
-            setTimeout(spawnCar, Math.random() * 2000 + 500);
-        }
-        spawnCar();
+        function dragEnd() { isDraggingBtn = false; debugBtn.style.cursor = 'move'; }
 
         // --- THREE.JS ---
         const scene = new THREE.Scene();
@@ -943,150 +616,76 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-        const ambientLight = new THREE.AmbientLight(0x404040, 2);
-        scene.add(ambientLight);
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-        directionalLight.position.set(5, 3, 5);
-        scene.add(directionalLight);
+        const ambientLight = new THREE.AmbientLight(0x404040, 2); scene.add(ambientLight);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 2); directionalLight.position.set(5, 3, 5); scene.add(directionalLight);
 
         function createMarsTexture() {
-            const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#b94d28'; ctx.fillRect(0, 0, 1024, 512);
-            for(let i=0; i<400; i++) {
-                ctx.beginPath(); ctx.arc(Math.random()*1024, Math.random()*512, Math.random()*30+5, 0, Math.PI*2);
-                ctx.fillStyle = `rgba(100, 30, 10, ${Math.random()*0.2})`; ctx.fill();
-            }
-            return new THREE.CanvasTexture(canvas);
+            const c = document.createElement('canvas'); c.width=1024; c.height=512; const x = c.getContext('2d');
+            x.fillStyle='#b94d28'; x.fillRect(0,0,1024,512);
+            for(let i=0;i<400;i++){ x.beginPath(); x.arc(Math.random()*1024, Math.random()*512, Math.random()*30+5,0,Math.PI*2); x.fillStyle=`rgba(100,30,10,${Math.random()*0.2})`; x.fill(); }
+            return new THREE.CanvasTexture(c);
         }
 
-        const geometry = new THREE.SphereGeometry(2, 64, 64);
-        const material = new THREE.MeshStandardMaterial({ map: createMarsTexture(), roughness: 0.8, metalness: 0.1 });
-        const earth = new THREE.Mesh(geometry, material);
+        const earth = new THREE.Mesh(new THREE.SphereGeometry(2,64,64), new THREE.MeshStandardMaterial({map:createMarsTexture(), roughness:0.8, metalness:0.1}));
         scene.add(earth);
+        const atmo = new THREE.Mesh(new THREE.SphereGeometry(2.2,64,64), new THREE.MeshBasicMaterial({color:0xff4500, transparent:true, opacity:0.1, side:THREE.BackSide, blending:THREE.AdditiveBlending}));
+        earth.add(atmo);
 
-        const atmoGeo = new THREE.SphereGeometry(2.2, 64, 64);
-        const atmoMat = new THREE.MeshBasicMaterial({ color: 0xff4500, transparent: true, opacity: 0.1, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-        const atmosphere = new THREE.Mesh(atmoGeo, atmoMat);
-        earth.add(atmosphere);
-
-        const bgPlanetsGroup = new THREE.Group();
-        scene.add(bgPlanetsGroup);
-        const planetGeo = new THREE.IcosahedronGeometry(1, 1);
-        for(let i=0; i<6; i++) {
-            const p = new THREE.Mesh(planetGeo, new THREE.MeshBasicMaterial({ color: 0x004411, wireframe: true, transparent: true, opacity: 0.15 }));
-            p.position.set((Math.random()-0.5)*80, (Math.random()-0.5)*50, -10-Math.random()*40);
-            p.scale.setScalar(Math.random()*1.5+0.5);
-            p.userData = { rsX: (Math.random()-0.5)*0.01, rsY: (Math.random()-0.5)*0.01 };
-            bgPlanetsGroup.add(p);
+        const bgPlanetsGroup = new THREE.Group(); scene.add(bgPlanetsGroup);
+        const pGeo = new THREE.IcosahedronGeometry(1,1);
+        for(let i=0;i<6;i++){
+            const p = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({color:0x004411, wireframe:true, transparent:true, opacity:0.15}));
+            p.position.set((Math.random()-0.5)*80, (Math.random()-0.5)*50, -10-Math.random()*40); p.scale.setScalar(Math.random()*1.5+0.5);
+            p.userData={rsX:(Math.random()-0.5)*0.01, rsY:(Math.random()-0.5)*0.01}; bgPlanetsGroup.add(p);
         }
 
         const particlesGeo = new THREE.BufferGeometry();
-        const pCount = 1000; const pPos = new Float32Array(pCount*3);
-        for(let i=0; i<pCount*3; i++) pPos[i] = (Math.random()-0.5)*20;
-        particlesGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        
-        // Defined particlesMaterial explicitly
-        const particlesMaterial = new THREE.PointsMaterial({ size: 0.03, color: 0x00ff41, transparent: true, opacity: 0.8 });
-        const particlesMesh = new THREE.Points(particlesGeo, particlesMaterial);
-        
+        const pPos = new Float32Array(1000*3); for(let i=0;i<3000;i++) pPos[i]=(Math.random()-0.5)*20;
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+        window.particlesMaterial = new THREE.PointsMaterial({size:0.03, color:0x00ff41, transparent:true, opacity:0.8});
+        const particlesMesh = new THREE.Points(particlesGeo, window.particlesMaterial);
         scene.add(particlesMesh);
 
         camera.position.z = 100;
-
-        let baseSpeed = 0.002; let isTurbo = false;
-        let mouseX = 0; let mouseY = 0;
-        document.addEventListener('mousemove', (e) => { mouseX = (e.clientX/window.innerWidth-0.5)*2; mouseY = (e.clientY/window.innerHeight-0.5)*2; });
+        let isTurbo = false; let mouseX=0, mouseY=0;
+        document.addEventListener('mousemove', e=>{mouseX=(e.clientX/window.innerWidth-0.5)*2; mouseY=(e.clientY/window.innerHeight-0.5)*2;});
 
         function animate() {
             requestAnimationFrame(animate);
-            bgPlanetsGroup.children.forEach(p => { p.rotation.x += p.userData.rsX; p.rotation.y += p.userData.rsY; });
-            
-            if (isTurbo) {
-                earth.rotation.y += 0.05; particlesMesh.rotation.z += 0.02;
-                particlesMesh.position.z = (Date.now() * 0.01) % 5;
-            } else {
-                earth.rotation.y += baseSpeed;
-                particlesMesh.rotation.z += 0.001;
-                earth.rotation.x += mouseY * 0.01; earth.rotation.y += mouseX * 0.01;
-                bgPlanetsGroup.position.x = mouseX * -2; bgPlanetsGroup.position.y = mouseY * -2;
-            }
+            bgPlanetsGroup.children.forEach(p=>{p.rotation.x+=p.userData.rsX; p.rotation.y+=p.userData.rsY;});
+            if(isTurbo) { earth.rotation.y+=0.05; particlesMesh.rotation.z+=0.02; particlesMesh.position.z=(Date.now()*0.01)%5; }
+            else { earth.rotation.y+=0.002; particlesMesh.rotation.z+=0.001; earth.rotation.x+=mouseY*0.01; earth.rotation.y+=mouseX*0.01; bgPlanetsGroup.position.x=mouseX*-2; bgPlanetsGroup.position.y=mouseY*-2; }
             renderer.render(scene, camera);
         }
         animate();
 
-        // --- INTRO SEQUENCE ---
-        function introSequence() {
+        window.onload = function() {
             const tl = gsap.timeline();
-            gsap.set(document.body, { filter: "blur(10px)" });
-            gsap.set("#hero > h1, #hero > .bio-box, #hero > .control-deck", { y: 50, opacity: 0 }); 
+            gsap.set(document.body, {filter:"blur(10px)"});
+            gsap.set("#hero h1, #hero .bio-box, #hero .control-deck", {opacity:0, y:50}); 
+            gsap.set("#game-container", {opacity:0, x:50}); 
 
-            tl.to(camera.position, { z: 5, duration: 2.0, ease: "power4.in" });
-            
-            tl.add(() => {
-                gsap.fromTo(document.body, { x: -10, y: 10 }, { x: 0, y: 0, duration: 1.5, ease: "elastic.out(1, 0.3)" });
-                gsap.to(document.body, { filter: "blur(0px)", duration: 0.1 });
-                
-                document.getElementById('loader').style.opacity = 0;
-                setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 500);
+            tl.to(camera.position, {z:5, duration:2.0, ease:"power4.in"});
+            tl.add(()=>{
+                gsap.fromTo(document.body, {x:-10, y:10}, {x:0, y:0, duration:1.5, ease:"elastic.out(1,0.3)"});
+                gsap.to(document.body, {filter:"blur(0px)", duration:0.1});
+                document.getElementById('loader').style.display='none';
                 document.getElementById('ui-layer').classList.add('ui-loaded');
-                document.getElementById('f1-track').style.opacity = 1;
                 document.getElementById('nav-bar').classList.add('visible');
-
-                // Text Bounce + Scramble
-                gsap.to("#hero > h1, #hero > .bio-box, #hero > .control-deck", {
-                    y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "elastic.out(1, 0.5)"
-                });
                 
-                // Trigger Scramble Text on Title
-                const h1 = document.querySelector("#hero > h1");
-                const originalText = h1.innerHTML; // Keep HTML structure if any
-                // We'll scramble just the text content nodes, but for simplicity let's scramble the main title text
-                // Actually, let's target the main title text specifically.
-                // Re-setting the HTML to just text for scramble might break styling spans.
-                // Let's create a simpler scramble for the main text part.
-                // For now, let's just scramble the "BRIDGING CODE..." part if possible or just apply to the whole h1 text content?
-                // Let's use the class on a specific part to be safe.
-                // We will target the first text node of h1.
+                // Animate Text & Game In
+                gsap.to("#hero h1, #hero .bio-box, #hero .control-deck", {opacity:1, y:0, duration:1, stagger:0.1, ease:"elastic.out(1,0.5)"});
+                gsap.to("#game-container", {opacity:1, x:0, duration:1, delay:0.3, ease:"power2.out"});
                 
-                // Simpler approach: Scramble the whole h1 text content (stripping tags temporarily) is risky.
-                // Let's just apply it to a new element or carefully.
-                // Actually, let's just scramble the "BRIDGING CODE" part.
-                
-                // Let's leave it simple: Scramble the whole body of H1 is cool.
+                const h1 = document.querySelector("#hero h1");
                 const scrambler = new TextScramble(h1);
                 scrambler.setText(h1.innerText);
             });
-
-            tl.to(earth.rotation, { y: 5, duration: 2.0, ease: "power2.in" }, 0);
-            tl.to(particlesMesh.scale, { z: 15, duration: 1.8, ease: "power2.in" }, 0);
-            tl.to(particlesMesh.scale, { z: 1, duration: 0.2, ease: "power1.out" }, 2.0);
-        }
-        window.onload = introSequence;
-
-        function updateClock() {
-            const el = document.getElementById('clock');
-            if(el) el.innerText = new Date().toISOString().split('T')[1].split('.')[0] + ' UTC';
-        }
-        setInterval(updateClock, 1000); updateClock();
-
-        window.addEventListener('scroll', () => {
-            const track = document.getElementById('f1-track'); const car = document.getElementById('f1-car');
-            if(track && car) {
-                const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-                car.style.top = (pct * (track.offsetHeight - 30)) + 'px';
-            }
-        });
-
-        function activateTurbo() {
-            isTurbo = true;
-            document.body.style.textShadow = "3px 0 0 rgba(255,0,0,0.8), -3px 0 0 rgba(0,255,255,0.8)";
-            setTimeout(() => { isTurbo = false; document.body.style.textShadow = "none"; particlesMesh.position.z = 0; }, 2000);
-        }
+        };
 
         let isDogMode = false;
         function toggleDebugMode() {
-            if (hasMoved) return; // Prevent toggle if dragged
+            if (hasMoved) return; 
             isDogMode = !isDogMode;
             const body = document.body;
             const dogPopup = document.getElementById('dog-popup');
@@ -1094,44 +693,65 @@
             
             if (isDogMode) {
                 body.classList.add('dog-mode');
-                earth.material.color.setHex(0xffcc00);
-                earth.material.map = null; 
-                earth.material.needsUpdate = true;
-                bgPlanetsGroup.children.forEach(p => p.material.color.setHex(0xffaa00));
-                particlesMaterial.color.setHex(0xff6b6b);
+                earth.material.color.setHex(0xffcc00); earth.material.map=null; earth.material.needsUpdate=true;
+                bgPlanetsGroup.children.forEach(p=>p.material.color.setHex(0xffaa00));
+                window.particlesMaterial.color.setHex(0xff6b6b); // Use global ref
                 dogPopup.style.display = 'block';
-                btn.innerText = "[ CLOSE DEBUG / 關閉偵錯 ]";
-                gsap.to(earth.rotation, {duration: 1, y: earth.rotation.y + 3, ease: "back.out(1.7)"});
+                btn.innerText = "[ CLOSE DEBUG ]";
+                gsap.to(earth.rotation, {duration:1, y:earth.rotation.y+3, ease:"back.out(1.7)"});
             } else {
                 body.classList.remove('dog-mode');
-                earth.material.color.setHex(0xffffff); 
-                earth.material.map = createMarsTexture(); 
-                earth.material.needsUpdate = true;
-                bgPlanetsGroup.children.forEach(p => p.material.color.setHex(0x004411));
-                particlesMaterial.color.setHex(0x00ff41);
+                earth.material.color.setHex(0xffffff); earth.material.map=createMarsTexture(); earth.material.needsUpdate=true;
+                bgPlanetsGroup.children.forEach(p=>p.material.color.setHex(0x004411));
+                window.particlesMaterial.color.setHex(0x00ff41);
                 dogPopup.style.display = 'none';
-                btn.innerText = "[ ⚠ DEBUG MODE / 偵錯模式 ]";
+                btn.innerText = "[ ⚠ DEBUG MODE ]";
             }
         }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = 1; entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.checkpoint, .rpm-card, .bio-box, .project-card').forEach(el => {
-            el.style.opacity = 0; el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
+        // --- MISC UTILS ---
+        function activateTurbo() {
+            isTurbo = true; document.body.style.textShadow = "3px 0 0 rgba(255,0,0,0.8), -3px 0 0 rgba(0,255,255,0.8)";
+            setTimeout(()=>{isTurbo=false; document.body.style.textShadow="none"; particlesMesh.position.z=0;}, 2000);
+        }
+        
+        // Custom Cursor
+        const cursorRing = document.getElementById('cursor-ring');
+        const cursorDot = document.getElementById('cursor-dot');
+        document.addEventListener('mousemove', e => {
+            cursorDot.style.left = `${e.clientX-3}px`; cursorDot.style.top = `${e.clientY-3}px`;
+            gsap.to(cursorRing, {x:e.clientX-15, y:e.clientY-15, duration:0.15});
         });
 
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+        // AI Chat
+        const apiKey = ""; 
+        const systemContext = "You are an AI assistant for Chelsea's portfolio. Answer professionally with a cyberpunk flair.";
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const history = document.getElementById('chat-history');
+            const userText = input.value.trim();
+            if (!userText) return;
+            
+            const userMsg = document.createElement('div'); userMsg.className='chat-message user'; userMsg.innerText=userText;
+            history.appendChild(userMsg); input.value=''; history.scrollTop=history.scrollHeight;
+            document.getElementById('typing-indicator').style.display='block';
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: userText }] }], systemInstruction: { parts: [{ text: systemContext }] } })
+                });
+                const data = await response.json();
+                const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response.";
+                
+                const aiMsg = document.createElement('div'); aiMsg.className='chat-message ai'; aiMsg.innerText=aiText;
+                history.appendChild(aiMsg);
+            } catch(e) { console.error(e); }
+            finally { document.getElementById('typing-indicator').style.display='none'; history.scrollTop=history.scrollHeight; }
+        }
+        document.getElementById('chat-input').addEventListener('keypress', e => { if(e.key==='Enter') sendMessage(); });
+
+        window.addEventListener('resize', () => { camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth,window.innerHeight); });
     </script>
 </body>
 </html>
