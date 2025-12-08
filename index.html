@@ -82,28 +82,15 @@
         #ui-layer.ui-loaded { opacity: 1; pointer-events: auto; transition: opacity 0.5s ease-out; }
         .interactive-area { pointer-events: auto; }
 
-        /* --- HERO SECTION GRID LAYOUT (Split View) --- */
+        /* --- HERO SECTION --- */
         .hero-section { min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 40px; }
-        
-        .hero-grid { 
-            display: grid; 
-            /* Equal columns for balanced split */
-            grid-template-columns: 1fr 1fr; 
-            gap: 60px; /* Increased gap for better separation */
-            max-width: 1400px; /* Wider container */
-            width: 100%; 
-            align-items: center; 
-        }
-        
-        /* Left Column */
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1400px; width: 100%; align-items: center; }
         .hero-content { display: flex; flex-direction: column; justify-content: center; text-align: left; }
-
         h1 { font-family: var(--font-header); font-size: clamp(2.5rem, 4.5vw, 4.5rem); line-height: 1.1; margin-bottom: 30px; text-shadow: 0 0 10px var(--grid-line); }
         .bio-box { background: var(--card-bg); border-left: 4px solid var(--accent); padding: 35px; backdrop-filter: blur(4px); margin-bottom: 30px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); }
         .bio-box::before { content: "BIO_LOG //"; position: absolute; top: 10px; right: 10px; font-size: 0.7rem; opacity: 0.5; font-family: var(--font-mono); }
         .bio-box:hover { transform: translateX(5px); box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); }
-        .bio-paragraph { margin-bottom: 20px; }
-        .bio-paragraph strong { color: var(--primary); }
+        .bio-paragraph { margin-bottom: 20px; } .bio-paragraph strong { color: var(--primary); }
         .cn-sub { display: block; font-family: var(--font-body); font-size: 0.4em; font-weight: 300; opacity: 0.8; letter-spacing: 2px; margin-top: 5px; color: #ccc; }
         .cn-text { font-family: var(--font-body); font-size: 1rem; opacity: 0.9; display: block; margin-top: 5px; line-height: 1.6; }
 
@@ -113,48 +100,58 @@
         .btn-accent { border-color: var(--accent); color: var(--accent); }
         .btn-accent:hover { box-shadow: 0 0 15px var(--accent); background: rgba(255, 69, 0, 0.1); }
 
-        /* --- EMBEDDED GAME (Right Column) --- */
+        /* --- GAME --- */
         .hero-game-wrapper { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
-        
-        #game-container { 
-            display: flex; flex-direction: column; align-items: center; gap: 0px; 
-            width: 100%; max-width: 500px; /* Slightly larger game */
-            background: #2a2a2a; padding: 25px 25px 35px 25px; border-radius: 20px; 
-            box-shadow: inset 0 0 10px #000, 0 10px 40px rgba(0,0,0,0.8); border: 2px solid #444; 
-        }
-        
+        #game-container { display: flex; flex-direction: column; align-items: center; gap: 0px; width: 100%; max-width: 500px; background: #2a2a2a; padding: 25px 25px 35px 25px; border-radius: 20px; box-shadow: inset 0 0 10px #000, 0 10px 40px rgba(0,0,0,0.8); border: 2px solid #444; }
         #game-screen { position: relative; border: 4px solid #111; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,1); width: 100%; aspect-ratio: 4/3; background: #000; }
         #game-canvas { display: block; width: 100%; height: 100%; background: #000; image-rendering: pixelated; }
         #game-screen::before { content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); z-index: 2; background-size: 100% 3px, 3px 100%; pointer-events: none; }
         #game-screen::after { content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%); z-index: 2; pointer-events: none; }
-
         #game-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10; cursor: none; text-align: center; }
         #game-overlay h3 { font-family: var(--font-arcade); color: #fff; margin-bottom: 20px; text-shadow: 4px 4px 0px #000; font-size: 1.2rem; line-height: 1.5; }
         .blink-text { animation: blink 1s infinite; }
-        
         #game-ui { display: flex; justify-content: space-between; width: 100%; font-family: var(--font-arcade); font-size: 1rem; color: #fff; margin-bottom: 15px; padding: 0 5px; }
         .game-controls-mobile { display: none; gap: 5px; margin-top: 15px; }
         .dpad-row { display: flex; justify-content: center; gap: 5px; width: 100%; }
         .dpad-btn { width: 50px; height: 50px; background: #333; border: 2px solid #555; color: #aaa; font-size: 1.2rem; border-radius: 8px; cursor: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #111; }
         .dpad-btn:active { background: #222; box-shadow: 0 1px 0 #111; transform: translateY(3px); }
 
-        /* --- CONTENT SECTIONS --- */
+        /* --- SECTIONS --- */
         .section-title { font-family: var(--font-header); font-size: 2rem; border-bottom: 2px dashed var(--primary); margin: 80px 0 40px 0; padding-bottom: 10px; display: inline-block; margin-left: 20px; }
-        .telemetry-grid, .project-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .telemetry-grid, .project-grid, .logs-grid, .transmissions-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
         .telemetry-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
         .project-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 30px; }
+        .logs-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .transmissions-grid { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+        .rpm-card, .project-card, .checkpoint, .log-entry, .transmission-card { background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px; position: relative; transition: all 0.3s; }
+        .rpm-card:hover, .project-card:hover, .checkpoint:hover, .log-entry:hover, .transmission-card:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
         
-        .rpm-card, .project-card, .checkpoint { background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px; position: relative; transition: all 0.3s; }
-        .rpm-card:hover, .project-card:hover, .checkpoint:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
+        /* Log Styles */
+        .log-entry { border-left: 4px solid var(--primary); background: rgba(0, 20, 0, 0.6); }
+        .log-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.8rem; color: #888; }
+        .log-tag { color: var(--accent); border: 1px solid var(--accent); padding: 2px 5px; font-size: 0.7rem; }
+        .log-entry h3 { color: #fff; margin-bottom: 10px; font-family: var(--font-header); font-size: 1.2rem; }
+        .log-entry p { color: #ccc; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px; }
+        .log-link { color: var(--primary); text-decoration: none; font-size: 0.8rem; font-weight: bold; }
+
+        /* Transmission Styles */
+        .transmission-card { background: #111; border: 1px dashed var(--grid-line); padding: 30px; }
+        .transmission-card::before { content: '"'; position: absolute; top: 10px; left: 20px; font-size: 4rem; color: rgba(255,255,255,0.1); font-family: serif; }
+        .signal-strength { color: var(--primary); font-size: 0.7rem; margin-bottom: 15px; font-family: var(--font-mono); display: flex; align-items: center; gap: 5px; }
+        .transmission-text { color: #ddd; font-style: italic; margin-bottom: 20px; line-height: 1.6; position: relative; z-index: 1; }
+        .transmission-source { display: flex; align-items: center; gap: 15px; }
+        .source-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 0.8rem; border: 1px solid var(--grid-line); background: #333; }
+        .source-info strong { display: block; color: var(--accent); font-size: 0.9rem; }
+        .source-info span { font-size: 0.8rem; color: #888; }
+
         .rpm-gauge { width: 100%; height: 12px; background: #222; margin-top: 15px; transform: skewX(-20deg); border: 1px solid #444; }
         .rpm-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 60%, var(--accent) 90%, var(--danger) 100%); width: 0%; transition: width 1.5s; }
         .rpm-value { position: absolute; right: 15px; top: 25px; font-size: 1.8rem; font-weight: bold; color: var(--accent); font-family: var(--font-header); }
-        
         .project-img { width: 100%; height: 180px; background: #222; position: relative; overflow: hidden; }
         .project-img img { width:100%; height:100%; object-fit:cover; filter: grayscale(100%); transition: 0.3s; }
         .project-card:hover .project-img img { filter: grayscale(0%); }
         .tech-tag { font-size: 0.7rem; padding: 2px 6px; border: 1px solid var(--grid-line); color: var(--primary); margin-right: 5px; }
-
         .track-container { position: relative; max-width: 900px; margin: 0 auto; padding-left: 50px; padding-right: 20px; }
         .track-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
         .checkpoint::before { content: ''; position: absolute; left: -26px; top: 30px; width: 12px; height: 12px; background: var(--bg-color); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); z-index: 2; }
@@ -177,8 +174,6 @@
         .modal-header { background: var(--primary); color: #000; padding: 10px 20px; font-family: var(--font-header); font-weight: bold; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
         .modal-close-btn { background: none; border: none; font-size: 1.2rem; cursor: none; color: #000; font-weight: bold; }
         .modal-content { padding: 30px; font-family: var(--font-mono); }
-        
-        /* Modal specific adjustments */
         .terminal-log { background: #000; padding: 15px; border: 1px solid #333; color: #ccc; font-size: 0.9rem; margin-top: 10px; height: 200px; overflow-y: scroll; font-family: monospace; }
         .video-placeholder { background: #000; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; margin-bottom: 20px; }
         .ig-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #333; }
@@ -198,15 +193,12 @@
         .chat-input-area { display: flex; gap: 10px; }
         .chat-input { flex: 1; background: #000; border: 1px solid var(--primary); color: var(--primary); padding: 10px; font-family: var(--font-mono); outline: none; }
         .typing-indicator { font-style: italic; color: #888; font-size: 0.8rem; margin-top: 5px; display: none; }
-        
         .resume-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
         .resume-status { font-size: 0.8rem; background: var(--primary); color: #000; padding: 2px 8px; font-weight: bold; }
         .resume-section { margin-bottom: 30px; }
         .resume-section h4 { color: var(--accent); border-left: 3px solid var(--accent); padding-left: 10px; margin-bottom: 15px; font-family: var(--font-header); font-size: 1.2rem; }
         .resume-item { display: flex; gap: 15px; margin-bottom: 15px; }
         .resume-date { width: 120px; font-size: 0.85rem; color: #888; text-align: right; flex-shrink: 0; padding-top: 3px; }
-        .resume-detail h5 { color: #fff; font-size: 1rem; margin-bottom: 3px; }
-        .resume-detail p { color: #ccc; font-size: 0.9rem; line-height: 1.4; }
         .skill-matrix { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-tag { background: #111; border: 1px solid var(--grid-line); padding: 5px 10px; font-size: 0.8rem; color: var(--primary); }
 
@@ -221,7 +213,15 @@
         @keyframes popUp { from { transform: scale(0) translateY(20px); } to { transform: scale(1) translateY(0); } }
         @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
-        footer { text-align: center; padding: 50px 0; border-top: 1px solid var(--grid-line); margin-top: 50px; font-family: var(--font-body); color: #666; }
+        /* --- FOOTER ENHANCED --- */
+        footer { 
+            text-align: center; padding: 50px 0; border-top: 1px solid var(--grid-line); margin-top: 50px; font-family: var(--font-body); color: #666; 
+            background: linear-gradient(to top, rgba(0,20,0,0.8), transparent);
+        }
+        .footer-stats {
+            display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 0.8rem; color: #555;
+        }
+        .footer-stat span { color: var(--primary); margin-left: 5px; }
 
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; }
@@ -258,6 +258,7 @@
             <a href="#hero" class="nav-link">Home</a>
             <a href="#skills" class="nav-link">Telemetry</a>
             <a href="#projects" class="nav-link">Ops</a>
+            <a href="#logs" class="nav-link">Logs</a>
             <a href="#pitstop" class="nav-link">Pit Stop</a>
         </div>
     </nav>
@@ -267,7 +268,7 @@
         <!-- Hero Section (GRID LAYOUT) -->
         <section id="hero" class="hero-section interactive-area">
             <div class="hero-grid">
-                <!-- LEFT COLUMN: Content -->
+                <!-- LEFT COLUMN -->
                 <div class="hero-content">
                     <h1>
                         BRIDGING CODE,<br>
@@ -329,7 +330,7 @@
         <section id="skills" class="interactive-area">
             <h2 class="section-title">ENGINE TELEMETRY</h2>
             <div class="telemetry-grid">
-                <div class="rpm-card"><div class="rpm-value">95%</div><h3>REACT / NEXT.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div></div>
+                <div class="rpm-card" onclick="openModal('modal-resume')"><div class="rpm-value">95%</div><h3>REACT / NEXT.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div></div>
                 <div class="rpm-card"><div class="rpm-value">88%</div><h3>WEBGL / THREE.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 88%"></div></div></div>
                 <div class="rpm-card"><div class="rpm-value">92%</div><h3>UI / UX DESIGN</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 92%"></div></div></div>
             </div>
@@ -358,6 +359,97 @@
             </div>
         </section>
 
+        <!-- NEW: SYSTEM LOGS -->
+        <section id="logs" class="interactive-area">
+            <h2 class="section-title">SYSTEM LOGS <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">開發日誌</span></h2>
+            <div class="logs-grid">
+                <div class="log-entry">
+                    <div class="log-header">
+                        <span class="log-date">2024.08.15</span>
+                        <span class="log-tag">OPTIMIZATION</span>
+                    </div>
+                    <h3>Reducing React Re-renders by 40%</h3>
+                    <p>Analysis of component lifecycle and memoization strategies deployed in the latest telemetry dashboard update.</p>
+                    <a href="#" class="log-link">READ_ENTRY >></a>
+                </div>
+                <div class="log-entry">
+                    <div class="log-header">
+                        <span class="log-date">2024.07.02</span>
+                        <span class="log-tag">AI INTEGRATION</span>
+                    </div>
+                    <h3>Bridging LLMs with WebGL</h3>
+                    <p>Experimental interface connecting Gemini API responses to dynamic 3D particle systems.</p>
+                    <a href="#" class="log-link">READ_ENTRY >></a>
+                </div>
+                <div class="log-entry">
+                    <div class="log-header">
+                        <span class="log-date">2024.05.20</span>
+                        <span class="log-tag">ARCHITECTURE</span>
+                    </div>
+                    <h3>Scalable Micro-Frontends</h3>
+                    <p>Deconstructing the monolith: A case study on migrating legacy systems to federated modules.</p>
+                    <a href="#" class="log-link">READ_ENTRY >></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: TRANSMISSIONS (Testimonials) -->
+        <section id="transmissions" class="interactive-area">
+            <h2 class="section-title">DECRYPTED TRANSMISSIONS <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">來自隊友的訊號</span></h2>
+            <div class="transmissions-grid">
+                <div class="transmission-card">
+                    <div class="signal-strength">
+                        <i class="fas fa-signal"></i> SIGNAL: STRONG
+                    </div>
+                    <p class="transmission-text">"Chelsea's ability to translate complex technical constraints into business value is unmatched. A true bridge between engineering and product."</p>
+                    <div class="transmission-source">
+                        <div class="source-avatar" style="background-color: #333;">PM</div>
+                        <div class="source-info">
+                            <strong>Sarah Chen</strong><br>
+                            <span>Product Lead @ TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="transmission-card">
+                    <div class="signal-strength">
+                        <i class="fas fa-signal"></i> SIGNAL: VERIFIED
+                    </div>
+                    <p class="transmission-text">"The F1 telemetry dashboard she built wasn't just fast; it was intuitive. It changed how we visualize real-time data during critical events."</p>
+                    <div class="transmission-source">
+                        <div class="source-avatar" style="background-color: #444;">CTO</div>
+                        <div class="source-info">
+                            <strong>Mike Ross</strong><br>
+                            <span>CTO @ DataFlow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section id="journey" class="interactive-area" style="padding-bottom: 50px;">
+            <h2 class="section-title">TRACK DATA (JOURNEY)</h2>
+            <div class="track-container">
+                <div class="track-line"></div>
+                <div class="checkpoint">
+                    <span class="event-tag">CURRENT LAP // 當前圈速</span>
+                    <h3>Full Stack Developer</h3>
+                    <p class="cn-text">Optimizing performance and building scalable architecture for global clients.</p>
+                </div>
+                <div class="checkpoint" style="border-color: var(--accent);">
+                    <span class="event-tag" style="background: var(--accent);">🏆 FLAG: CHECKERED // 揮旗時刻</span>
+                    <div class="summit-card">
+                        <div class="summit-visual"><img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop" alt="Speaking at Summit"></div>
+                        <div class="summit-content">
+                            <h3 class="summit-title">Global Youth Summit 2024</h3>
+                            <p class="summit-abstract">Presented insights on the intersection of technology policy and cross-cultural communication.</p>
+                            <div class="stats-row"><div class="stat-item"><i class="fas fa-globe-americas"></i> 30+ Countries</div><div class="stat-item"><i class="fas fa-users"></i> 500+ Audience</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Pitstop Section -->
         <section id="pitstop" class="interactive-area" style="padding-bottom: 80px;">
             <h2 class="section-title">THE PIT STOP</h2>
@@ -373,7 +465,14 @@
             </div>
         </section>
 
-        <footer><p>© 2024 Chelsea. ALL SYSTEMS NOMINAL.</p></footer>
+        <footer>
+            <div class="footer-stats">
+                <div class="footer-stat">SYS STATUS:<span>NORMAL</span></div>
+                <div class="footer-stat">UPTIME:<span>99.9%</span></div>
+                <div class="footer-stat">LOC:<span>TW/US</span></div>
+            </div>
+            <p>© 2024 Chelsea. ALL SYSTEMS NOMINAL.</p>
+        </footer>
     </div>
 
     <!-- MODALS -->
