@@ -39,7 +39,13 @@
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ffcc00'><path d='M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M17.5,2A3.5,3.5 0 0,1 21,5.5A3.5,3.5 0 0,1 17.5,9A3.5,3.5 0 0,1 14,5.5A3.5,3.5 0 0,1 17.5,2M6.5,2A3.5,3.5 0 0,1 10,5.5A3.5,3.5 0 0,1 6.5,9A3.5,3.5 0 0,1 3,5.5A3.5,3.5 0 0,1 6.5,2M12,13C12.5,13 15.8,13 17.5,15.5C19.2,18 19.5,20.5 17.5,21.5C15.5,22.5 12,22 12,22C12,22 8.5,22.5 6.5,21.5C4.5,20.5 4.8,18 6.5,15.5C8.2,13 11.5,13 12,13Z'/></svg>") 16 16, auto;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none;
+        }
+
         ::-webkit-scrollbar { width: 0px; background: transparent; }
 
         body {
@@ -82,7 +88,7 @@
         #ui-layer.ui-loaded { opacity: 1; pointer-events: auto; transition: opacity 0.5s ease-out; }
         .interactive-area { pointer-events: auto; }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION GRID LAYOUT --- */
         .hero-section { min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 40px; }
         .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1400px; width: 100%; align-items: center; }
         .hero-content { display: flex; flex-direction: column; justify-content: center; text-align: left; }
@@ -90,9 +96,14 @@
         .bio-box { background: var(--card-bg); border-left: 4px solid var(--accent); padding: 35px; backdrop-filter: blur(4px); margin-bottom: 30px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); }
         .bio-box::before { content: "BIO_LOG //"; position: absolute; top: 10px; right: 10px; font-size: 0.7rem; opacity: 0.5; font-family: var(--font-mono); }
         .bio-box:hover { transform: translateX(5px); box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); }
-        .bio-paragraph { margin-bottom: 20px; } .bio-paragraph strong { color: var(--primary); }
-        .cn-sub { display: block; font-family: var(--font-body); font-size: 0.4em; font-weight: 300; opacity: 0.8; letter-spacing: 2px; margin-top: 5px; color: #ccc; }
-        .cn-text { font-family: var(--font-body); font-size: 1rem; opacity: 0.9; display: block; margin-top: 5px; line-height: 1.6; }
+        
+        /* NEW: Personal Data Styles */
+        .personal-data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 0.9rem; }
+        .data-label { color: #888; font-size: 0.8em; display: block; margin-bottom: 3px; }
+        .data-val { color: var(--primary); font-weight: bold; }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .hashtag { font-size: 0.8rem; background: rgba(0,255,65,0.1); color: var(--primary); padding: 3px 8px; border: 1px solid var(--grid-line); border-radius: 4px; transition: 0.3s; cursor: none; }
+        .hashtag:hover { background: var(--primary); color: #000; transform: translateY(-2px); }
 
         .control-deck { display: flex; gap: 15px; flex-wrap: wrap; }
         .btn { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 12px 24px; font-family: var(--font-header); font-size: 1rem; cursor: none; text-transform: uppercase; position: relative; overflow: hidden; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
@@ -118,40 +129,21 @@
 
         /* --- SECTIONS --- */
         .section-title { font-family: var(--font-header); font-size: 2rem; border-bottom: 2px dashed var(--primary); margin: 80px 0 40px 0; padding-bottom: 10px; display: inline-block; margin-left: 20px; }
-        .telemetry-grid, .project-grid, .logs-grid, .transmissions-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .telemetry-grid, .project-grid { display: grid; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
         .telemetry-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
         .project-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 30px; }
-        .logs-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-        .transmissions-grid { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
-
-        .rpm-card, .project-card, .checkpoint, .log-entry, .transmission-card { background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px; position: relative; transition: all 0.3s; }
-        .rpm-card:hover, .project-card:hover, .checkpoint:hover, .log-entry:hover, .transmission-card:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
         
-        /* Log Styles */
-        .log-entry { border-left: 4px solid var(--primary); background: rgba(0, 20, 0, 0.6); }
-        .log-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.8rem; color: #888; }
-        .log-tag { color: var(--accent); border: 1px solid var(--accent); padding: 2px 5px; font-size: 0.7rem; }
-        .log-entry h3 { color: #fff; margin-bottom: 10px; font-family: var(--font-header); font-size: 1.2rem; }
-        .log-entry p { color: #ccc; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px; }
-        .log-link { color: var(--primary); text-decoration: none; font-size: 0.8rem; font-weight: bold; }
-
-        /* Transmission Styles */
-        .transmission-card { background: #111; border: 1px dashed var(--grid-line); padding: 30px; }
-        .transmission-card::before { content: '"'; position: absolute; top: 10px; left: 20px; font-size: 4rem; color: rgba(255,255,255,0.1); font-family: serif; }
-        .signal-strength { color: var(--primary); font-size: 0.7rem; margin-bottom: 15px; font-family: var(--font-mono); display: flex; align-items: center; gap: 5px; }
-        .transmission-text { color: #ddd; font-style: italic; margin-bottom: 20px; line-height: 1.6; position: relative; z-index: 1; }
-        .transmission-source { display: flex; align-items: center; gap: 15px; }
-        .source-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 0.8rem; border: 1px solid var(--grid-line); background: #333; }
-        .source-info strong { display: block; color: var(--accent); font-size: 0.9rem; }
-        .source-info span { font-size: 0.8rem; color: #888; }
-
+        .rpm-card, .project-card, .checkpoint { background: var(--card-bg); border: 1px solid var(--grid-line); padding: 25px; position: relative; transition: all 0.3s; }
+        .rpm-card:hover, .project-card:hover, .checkpoint:hover { border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); transform: scale(1.02); }
         .rpm-gauge { width: 100%; height: 12px; background: #222; margin-top: 15px; transform: skewX(-20deg); border: 1px solid #444; }
         .rpm-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 60%, var(--accent) 90%, var(--danger) 100%); width: 0%; transition: width 1.5s; }
         .rpm-value { position: absolute; right: 15px; top: 25px; font-size: 1.8rem; font-weight: bold; color: var(--accent); font-family: var(--font-header); }
+        
         .project-img { width: 100%; height: 180px; background: #222; position: relative; overflow: hidden; }
         .project-img img { width:100%; height:100%; object-fit:cover; filter: grayscale(100%); transition: 0.3s; }
         .project-card:hover .project-img img { filter: grayscale(0%); }
         .tech-tag { font-size: 0.7rem; padding: 2px 6px; border: 1px solid var(--grid-line); color: var(--primary); margin-right: 5px; }
+
         .track-container { position: relative; max-width: 900px; margin: 0 auto; padding-left: 50px; padding-right: 20px; }
         .track-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
         .checkpoint::before { content: ''; position: absolute; left: -26px; top: 30px; width: 12px; height: 12px; background: var(--bg-color); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); z-index: 2; }
@@ -174,6 +166,8 @@
         .modal-header { background: var(--primary); color: #000; padding: 10px 20px; font-family: var(--font-header); font-weight: bold; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
         .modal-close-btn { background: none; border: none; font-size: 1.2rem; cursor: none; color: #000; font-weight: bold; }
         .modal-content { padding: 30px; font-family: var(--font-mono); }
+        
+        /* Modal specific adjustments */
         .terminal-log { background: #000; padding: 15px; border: 1px solid #333; color: #ccc; font-size: 0.9rem; margin-top: 10px; height: 200px; overflow-y: scroll; font-family: monospace; }
         .video-placeholder { background: #000; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; margin-bottom: 20px; }
         .ig-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #333; }
@@ -193,12 +187,15 @@
         .chat-input-area { display: flex; gap: 10px; }
         .chat-input { flex: 1; background: #000; border: 1px solid var(--primary); color: var(--primary); padding: 10px; font-family: var(--font-mono); outline: none; }
         .typing-indicator { font-style: italic; color: #888; font-size: 0.8rem; margin-top: 5px; display: none; }
+        
         .resume-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
         .resume-status { font-size: 0.8rem; background: var(--primary); color: #000; padding: 2px 8px; font-weight: bold; }
         .resume-section { margin-bottom: 30px; }
         .resume-section h4 { color: var(--accent); border-left: 3px solid var(--accent); padding-left: 10px; margin-bottom: 15px; font-family: var(--font-header); font-size: 1.2rem; }
         .resume-item { display: flex; gap: 15px; margin-bottom: 15px; }
         .resume-date { width: 120px; font-size: 0.85rem; color: #888; text-align: right; flex-shrink: 0; padding-top: 3px; }
+        .resume-detail h5 { color: #fff; font-size: 1rem; margin-bottom: 3px; }
+        .resume-detail p { color: #ccc; font-size: 0.9rem; line-height: 1.4; }
         .skill-matrix { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-tag { background: #111; border: 1px solid var(--grid-line); padding: 5px 10px; font-size: 0.8rem; color: var(--primary); }
 
@@ -213,15 +210,7 @@
         @keyframes popUp { from { transform: scale(0) translateY(20px); } to { transform: scale(1) translateY(0); } }
         @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
-        /* --- FOOTER ENHANCED --- */
-        footer { 
-            text-align: center; padding: 50px 0; border-top: 1px solid var(--grid-line); margin-top: 50px; font-family: var(--font-body); color: #666; 
-            background: linear-gradient(to top, rgba(0,20,0,0.8), transparent);
-        }
-        .footer-stats {
-            display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 0.8rem; color: #555;
-        }
-        .footer-stat span { color: var(--primary); margin-left: 5px; }
+        footer { text-align: center; padding: 50px 0; border-top: 1px solid var(--grid-line); margin-top: 50px; font-family: var(--font-body); color: #666; }
 
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; }
@@ -258,7 +247,6 @@
             <a href="#hero" class="nav-link">Home</a>
             <a href="#skills" class="nav-link">Telemetry</a>
             <a href="#projects" class="nav-link">Ops</a>
-            <a href="#logs" class="nav-link">Logs</a>
             <a href="#pitstop" class="nav-link">Pit Stop</a>
         </div>
     </nav>
@@ -277,13 +265,27 @@
                     </h1>
                     
                     <div class="bio-box">
-                        <div class="bio-paragraph">
-                            <p class="en">> <strong>Driven by Logic, Fueled by Curiosity.</strong></p>
-                            <p class="cn-text">邏輯驅動，好奇引燃。</p>
+                        <div class="personal-data-grid">
+                            <div><span class="data-label">NAME_ID</span><span class="data-val">CHELSEA (18)</span></div>
+                            <div><span class="data-label">LOCATION</span><span class="data-val">TAIPEI / HUALIEN</span></div>
+                            <div><span class="data-label">STATUS</span><span class="data-val" style="color:var(--accent)">SEEKING_PARTNER // LEARNING_CODE</span></div>
+                            <div><span class="data-label">FOOD_PREF</span><span class="data-val">TOFU (豆腐)</span></div>
                         </div>
-                        <div class="bio-paragraph">
-                            <p class="en">> To me, software development shares a soul with Formula 1. It’s not just about speed; it’s about the <strong>relentless pursuit of optimization</strong>.</p>
-                            <p class="cn-text">對我而言，軟體開發與 F1 賽車有著相同的靈魂。這不僅關乎速度，更在於對優化的極致追求。</p>
+
+                        <p class="bio-paragraph">
+                            > <strong>Interests:</strong> KPOP (Stan) / Anime / My Hero Academia<br>
+                            > <strong>Goal:</strong> Need Money ($$$) / Master Coding
+                        </p>
+                        
+                        <div class="tag-cloud">
+                            <span class="hashtag">#資管</span>
+                            <span class="hashtag">#花蓮好山好水</span>
+                            <span class="hashtag">#我需要錢</span>
+                            <span class="hashtag">#正在學程式</span>
+                            <span class="hashtag">#最愛狗狗</span>
+                            <span class="hashtag">#想脫單</span>
+                            <span class="hashtag">#台北人</span>
+                            <span class="hashtag">#想吃藏壽司</span>
                         </div>
                     </div>
 
@@ -330,7 +332,7 @@
         <section id="skills" class="interactive-area">
             <h2 class="section-title">ENGINE TELEMETRY</h2>
             <div class="telemetry-grid">
-                <div class="rpm-card" onclick="openModal('modal-resume')"><div class="rpm-value">95%</div><h3>REACT / NEXT.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div></div>
+                <div class="rpm-card"><div class="rpm-value">95%</div><h3>REACT / NEXT.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 95%"></div></div></div>
                 <div class="rpm-card"><div class="rpm-value">88%</div><h3>WEBGL / THREE.JS</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 88%"></div></div></div>
                 <div class="rpm-card"><div class="rpm-value">92%</div><h3>UI / UX DESIGN</h3><div class="rpm-gauge"><div class="rpm-fill" style="width: 92%"></div></div></div>
             </div>
@@ -359,97 +361,6 @@
             </div>
         </section>
 
-        <!-- NEW: SYSTEM LOGS -->
-        <section id="logs" class="interactive-area">
-            <h2 class="section-title">SYSTEM LOGS <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">開發日誌</span></h2>
-            <div class="logs-grid">
-                <div class="log-entry">
-                    <div class="log-header">
-                        <span class="log-date">2024.08.15</span>
-                        <span class="log-tag">OPTIMIZATION</span>
-                    </div>
-                    <h3>Reducing React Re-renders by 40%</h3>
-                    <p>Analysis of component lifecycle and memoization strategies deployed in the latest telemetry dashboard update.</p>
-                    <a href="#" class="log-link">READ_ENTRY >></a>
-                </div>
-                <div class="log-entry">
-                    <div class="log-header">
-                        <span class="log-date">2024.07.02</span>
-                        <span class="log-tag">AI INTEGRATION</span>
-                    </div>
-                    <h3>Bridging LLMs with WebGL</h3>
-                    <p>Experimental interface connecting Gemini API responses to dynamic 3D particle systems.</p>
-                    <a href="#" class="log-link">READ_ENTRY >></a>
-                </div>
-                <div class="log-entry">
-                    <div class="log-header">
-                        <span class="log-date">2024.05.20</span>
-                        <span class="log-tag">ARCHITECTURE</span>
-                    </div>
-                    <h3>Scalable Micro-Frontends</h3>
-                    <p>Deconstructing the monolith: A case study on migrating legacy systems to federated modules.</p>
-                    <a href="#" class="log-link">READ_ENTRY >></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW: TRANSMISSIONS (Testimonials) -->
-        <section id="transmissions" class="interactive-area">
-            <h2 class="section-title">DECRYPTED TRANSMISSIONS <span style="font-size:0.5em; vertical-align:middle; margin-left:10px;">來自隊友的訊號</span></h2>
-            <div class="transmissions-grid">
-                <div class="transmission-card">
-                    <div class="signal-strength">
-                        <i class="fas fa-signal"></i> SIGNAL: STRONG
-                    </div>
-                    <p class="transmission-text">"Chelsea's ability to translate complex technical constraints into business value is unmatched. A true bridge between engineering and product."</p>
-                    <div class="transmission-source">
-                        <div class="source-avatar" style="background-color: #333;">PM</div>
-                        <div class="source-info">
-                            <strong>Sarah Chen</strong><br>
-                            <span>Product Lead @ TechCorp</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="transmission-card">
-                    <div class="signal-strength">
-                        <i class="fas fa-signal"></i> SIGNAL: VERIFIED
-                    </div>
-                    <p class="transmission-text">"The F1 telemetry dashboard she built wasn't just fast; it was intuitive. It changed how we visualize real-time data during critical events."</p>
-                    <div class="transmission-source">
-                        <div class="source-avatar" style="background-color: #444;">CTO</div>
-                        <div class="source-info">
-                            <strong>Mike Ross</strong><br>
-                            <span>CTO @ DataFlow</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Journey Section -->
-        <section id="journey" class="interactive-area" style="padding-bottom: 50px;">
-            <h2 class="section-title">TRACK DATA (JOURNEY)</h2>
-            <div class="track-container">
-                <div class="track-line"></div>
-                <div class="checkpoint">
-                    <span class="event-tag">CURRENT LAP // 當前圈速</span>
-                    <h3>Full Stack Developer</h3>
-                    <p class="cn-text">Optimizing performance and building scalable architecture for global clients.</p>
-                </div>
-                <div class="checkpoint" style="border-color: var(--accent);">
-                    <span class="event-tag" style="background: var(--accent);">🏆 FLAG: CHECKERED // 揮旗時刻</span>
-                    <div class="summit-card">
-                        <div class="summit-visual"><img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop" alt="Speaking at Summit"></div>
-                        <div class="summit-content">
-                            <h3 class="summit-title">Global Youth Summit 2024</h3>
-                            <p class="summit-abstract">Presented insights on the intersection of technology policy and cross-cultural communication.</p>
-                            <div class="stats-row"><div class="stat-item"><i class="fas fa-globe-americas"></i> 30+ Countries</div><div class="stat-item"><i class="fas fa-users"></i> 500+ Audience</div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Pitstop Section -->
         <section id="pitstop" class="interactive-area" style="padding-bottom: 80px;">
             <h2 class="section-title">THE PIT STOP</h2>
@@ -465,14 +376,7 @@
             </div>
         </section>
 
-        <footer>
-            <div class="footer-stats">
-                <div class="footer-stat">SYS STATUS:<span>NORMAL</span></div>
-                <div class="footer-stat">UPTIME:<span>99.9%</span></div>
-                <div class="footer-stat">LOC:<span>TW/US</span></div>
-            </div>
-            <p>© 2024 Chelsea. ALL SYSTEMS NOMINAL.</p>
-        </footer>
+        <footer><p>© 2024 Chelsea. ALL SYSTEMS NOMINAL.</p></footer>
     </div>
 
     <!-- MODALS -->
@@ -483,20 +387,16 @@
             <div class="modal-header"><span>// PERSONNEL_FILE</span><button class="modal-close-btn" onclick="closeModal('modal-resume')">[X]</button></div>
             <div class="modal-content">
                 <div class="resume-header-row">
-                    <div><h2 style="font-family: var(--font-header); font-size: 1.8rem; color: var(--primary); margin: 0;">CHELSEA</h2><span style="font-size: 0.9rem; color: #888;">CODENAME: CHELSEA</span></div>
+                    <div><h2 style="font-family: var(--font-header); font-size: 1.8rem; color: var(--primary); margin: 0;">CHELSEA</h2><span style="font-size: 0.9rem; color: #888;">CODENAME: CHELSEA // AGE: 18</span></div>
                     <span class="resume-status">ACTIVE</span>
                 </div>
                 <div class="resume-section">
                     <h4>// MISSION HISTORY</h4>
-                    <div class="resume-item"><div class="resume-date">2023 - PRESENT</div><div class="resume-detail"><h5>Full Stack Developer</h5><p>Building scalable web architectures.</p></div></div>
-                    <div class="resume-item"><div class="resume-date">AUG 2024</div><div class="resume-detail"><h5>Keynote Speaker @ Global Youth Summit</h5><p>Delivered keynote on "Tech Policy & Cross-Cultural Bridges".</p></div></div>
+                    <div class="resume-item"><div class="resume-date">2023 - PRESENT</div><div class="resume-detail"><h5>Student @ IM Dept</h5><p>Learning code in Hualien (Good mountains, good water).</p></div></div>
                 </div>
                 <div class="resume-section">
                     <h4>// LOADOUT</h4>
-                    <div class="skill-matrix"><span class="skill-tag">JS/TS</span><span class="skill-tag">React</span><span class="skill-tag">WebGL</span><span class="skill-tag">Python</span></div>
-                </div>
-                <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #444; padding-top: 20px;">
-                    <button class="btn btn-small" onclick="openModal('modal-download')"><i class="fas fa-download"></i> DOWNLOAD FULL PDF</button>
+                    <div class="skill-matrix"><span class="skill-tag">KPOP</span><span class="skill-tag">Anime</span><span class="skill-tag">My Hero Academia</span><span class="skill-tag">Tofu Lover</span></div>
                 </div>
             </div>
         </div>
@@ -508,7 +408,7 @@
             <div class="modal-content">
                 <div class="ig-header">
                     <div class="ig-pfp"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=200" alt="PFP"></div>
-                    <div class="ig-info"><h3>chelsea.dev <i class="fas fa-check-circle" style="color:var(--accent);"></i></h3><div class="ig-stats"><span><strong>42</strong> Posts</span><span><strong>1.2k</strong> Followers</span></div><p style="color:#ccc; font-size:0.9rem;">Coder | F1 | Dog</p></div>
+                    <div class="ig-info"><h3>chelsea.dev <i class="fas fa-check-circle" style="color:var(--accent);"></i></h3><div class="ig-stats"><span><strong>42</strong> Posts</span><span><strong>1.2k</strong> Followers</span></div><p style="color:#ccc; font-size:0.9rem;">18 | Taipei -> Hualien | IM Student<br>Likes: Tofu, KPOP, MHA, Sushiro</p></div>
                 </div>
                 <div class="ig-grid">
                     <div class="ig-post"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="1"></div>
@@ -517,14 +417,6 @@
                 </div>
                 <div style="text-align: center; margin-top: 20px;"><button class="btn btn-small" style="display: inline-block;">FOLLOW</button></div>
             </div>
-        </div>
-    </div>
-
-    <!-- Download Modal -->
-    <div id="modal-download" class="modal-overlay">
-        <div class="modal-window">
-            <div class="modal-header"><span>// DATA_ARCHIVE</span><button class="modal-close-btn" onclick="closeModal('modal-download')">[X]</button></div>
-            <div class="modal-content"><h3>DOWNLOADING ASSETS...</h3><div style="background: #111; padding: 20px; text-align: center;"><i class="fas fa-file-pdf" style="font-size: 40px; color: var(--accent);"></i><br><span>Resume_Chelsea_2024.pdf</span><br><br><button class="btn btn-small">CONFIRM</button></div></div>
         </div>
     </div>
 
@@ -784,7 +676,7 @@
 
         let isDogMode = false;
         function toggleDebugMode() {
-            if (hasMoved) return; 
+            if (hasMoved) return; // Prevent toggle if dragged
             isDogMode = !isDogMode;
             const body = document.body;
             const dogPopup = document.getElementById('dog-popup');
